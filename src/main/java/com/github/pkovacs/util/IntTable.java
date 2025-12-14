@@ -139,13 +139,13 @@ public final class IntTable extends AbstractTable<Integer> {
     }
 
     @Override
-    Integer get0(int x, int y) {
-        return data[y][x];
+    Integer get0(long x, long y) {
+        return data[(int) y][(int) x];
     }
 
     @Override
-    void set0(int x, int y, Integer value) {
-        data[y][x] = value;
+    void set0(long x, long y, Integer value) {
+        data[(int) y][(int) x] = value;
     }
 
     @Override

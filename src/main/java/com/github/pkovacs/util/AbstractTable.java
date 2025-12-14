@@ -45,9 +45,9 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
         return width() * height();
     }
 
-    abstract V get0(int x, int y);
+    abstract V get0(long x, long y);
 
-    abstract void set0(int x, int y, V value);
+    abstract void set0(long x, long y, V value);
 
     abstract AbstractTable<V> newInstance(int width, int height, BiFunction<Integer, Integer, V> function);
 
@@ -242,7 +242,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * The cells are filtered by the given predicate applied to their associated values.
      */
     public final Graph<Pos> graph(Predicate<V> valueFilter) {
-        return Graph.of(this::neighbors).filterNodes(p -> valueFilter.test(get0((int) p.x, (int) p.y)));
+        return Graph.of(this::neighbors).filterNodes(p -> valueFilter.test(get0(p.x, p.y)));
     }
 
     /**
@@ -257,7 +257,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * The cells are filtered by the given predicate applied to their associated values.
      */
     public final Graph<Pos> graph8(Predicate<V> valueFilter) {
-        return Graph.of(this::neighbors8).filterNodes(p -> valueFilter.test(get0((int) p.x, (int) p.y)));
+        return Graph.of(this::neighbors8).filterNodes(p -> valueFilter.test(get0(p.x, p.y)));
     }
 
     /**
@@ -273,7 +273,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * Returns an ordered stream of all cells with the given associated value in this table (row by row).
      */
     public final Stream<Pos> findAll(V value) {
-        return cells().filter(p -> value.equals(get0((int) p.x, (int) p.y)));
+        return cells().filter(p -> value.equals(get0(p.x, p.y)));
     }
 
     /**
@@ -281,7 +281,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * and returns the new value.
      */
     public final V update(Pos pos, Function<? super V, ? extends V> function) {
-        return update((int) pos.x, (int) pos.y, function);
+        return update(pos.x, pos.y, function);
     }
 
     /**

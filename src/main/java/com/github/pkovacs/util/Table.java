@@ -96,13 +96,13 @@ public final class Table<V> extends AbstractTable<V> {
 
     @Override
     @SuppressWarnings("unchecked")
-    V get0(int x, int y) {
-        return (V) data[y][x];
+    V get0(long x, long y) {
+        return (V) data[(int) y][(int) x];
     }
 
     @Override
-    void set0(int x, int y, V value) {
-        data[y][x] = value;
+    void set0(long x, long y, V value) {
+        data[(int) y][(int) x] = value;
     }
 
     @Override

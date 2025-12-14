@@ -34,10 +34,10 @@ abstract class AbstractTableTest<T> {
         assertFalse(table.containsCell(p(4, 2)));
 
         var table2 = createTestTable(3, 4);
-        table2.cells().forEach(p -> table2.set0((int) p.x, (int) p.y, table.get0((int) p.y, (int) p.x)));
+        table2.cells().forEach(p -> table2.set0(p.x, p.y, table.get0(p.y, p.x)));
 
-        assertEquals(table.cells().map(p -> table.get0((int) p.x, (int) p.y)).collect(Collectors.toSet()),
-                table2.cells().map(p -> table2.get0((int) p.x, (int) p.y)).collect(Collectors.toSet()));
+        assertEquals(table.cells().map(p -> table.get0(p.x, p.y)).collect(Collectors.toSet()),
+                table2.cells().map(p -> table2.get0(p.x, p.y)).collect(Collectors.toSet()));
     }
 
     @Test
@@ -156,13 +156,13 @@ abstract class AbstractTableTest<T> {
         var ext = table.extend(2, 1, table.get0(1, 1));
         assertEquals(table.width() + 4, ext.width());
         assertEquals(table.height() + 2, ext.height());
-        assertTrue(ext.border().allMatch(p -> ext.get0((int) p.x, (int) p.y).equals(table.get0(1, 1))));
+        assertTrue(ext.border().allMatch(p -> ext.get0(p.x, p.y).equals(table.get0(1, 1))));
 
         var shr = table.extend(-1, null);
         assertEquals(shr.width(), table.width() - 2);
         assertEquals(shr.height(), table.height() - 2);
         assertTrue(
-                shr.cells().allMatch(p -> shr.get0((int) p.x, (int) p.y) == table.get0((int) p.x + 1, (int) p.y + 1)));
+                shr.cells().allMatch(p -> shr.get0(p.x, p.y) == table.get0(p.x + 1, p.y + 1)));
 
         assertThrows(IllegalArgumentException.class, () -> table.extend(-2, null));
     }

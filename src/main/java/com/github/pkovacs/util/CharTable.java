@@ -146,13 +146,13 @@ public final class CharTable extends AbstractTable<Character> {
     }
 
     @Override
-    Character get0(int x, int y) {
-        return data[y][x];
+    Character get0(long x, long y) {
+        return data[(int) y][(int) x];
     }
 
     @Override
-    void set0(int x, int y, Character value) {
-        data[y][x] = value;
+    void set0(long x, long y, Character value) {
+        data[(int) y][(int) x] = value;
     }
 
     @Override

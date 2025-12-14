@@ -178,15 +178,8 @@ public final class CharTable extends AbstractTable<Character> {
     /**
      * Returns the value associated with the specified cell.
      */
-    public char get(int x, int y) {
-        return data[y][x];
-    }
-
-    /**
-     * Returns the value associated with the specified cell.
-     */
     public char get(long x, long y) {
-        return get((int) x, (int) y);
+        return data[(int) y][(int) x];
     }
 
     /**
@@ -199,15 +192,8 @@ public final class CharTable extends AbstractTable<Character> {
     /**
      * Sets the value associated with the specified cell.
      */
-    public void set(int x, int y, char value) {
-        data[y][x] = value;
-    }
-
-    /**
-     * Sets the value associated with the specified cell.
-     */
     public void set(long x, long y, char value) {
-        set((int) x, (int) y, value);
+        data[(int) y][(int) x] = value;
     }
 
     /**

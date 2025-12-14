@@ -61,13 +61,6 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     /**
      * Returns true if this table contains the given cell.
      */
-    public final boolean containsCell(int x, int y) {
-        return x >= 0 && x < width() && y >= 0 && y < height();
-    }
-
-    /**
-     * Returns true if this table contains the given cell.
-     */
     public final boolean containsCell(long x, long y) {
         return x >= 0 && x < width() && y >= 0 && y < height();
     }
@@ -295,7 +288,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * Updates the value associated with the given cell by applying the specified function to the current value
      * and returns the new value.
      */
-    public final V update(int x, int y, Function<? super V, ? extends V> function) {
+    public final V update(long x, long y, Function<? super V, ? extends V> function) {
         V value = function.apply(get0(x, y));
         set0(x, y, value);
         return value;

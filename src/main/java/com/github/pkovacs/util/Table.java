@@ -122,15 +122,8 @@ public final class Table<V> extends AbstractTable<V> {
      * Returns the value associated with the specified cell.
      */
     @SuppressWarnings("unchecked")
-    public V get(int x, int y) {
-        return (V) data[y][x];
-    }
-
-    /**
-     * Returns the value associated with the specified cell.
-     */
     public V get(long x, long y) {
-        return get((int) x, (int) y);
+        return (V) data[(int) y][(int) x];
     }
 
     /**
@@ -143,15 +136,8 @@ public final class Table<V> extends AbstractTable<V> {
     /**
      * Sets the value associated with the specified cell.
      */
-    public void set(int x, int y, V value) {
-        data[y][x] = value;
-    }
-
-    /**
-     * Sets the value associated with the specified cell.
-     */
     public void set(long x, long y, V value) {
-        set((int) x, (int) y, value);
+        data[(int) y][(int) x] = value;
     }
 
     /**

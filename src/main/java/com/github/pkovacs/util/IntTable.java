@@ -171,15 +171,8 @@ public final class IntTable extends AbstractTable<Integer> {
     /**
      * Returns the value associated with the specified cell.
      */
-    public int get(int x, int y) {
-        return data[y][x];
-    }
-
-    /**
-     * Returns the value associated with the specified cell.
-     */
     public int get(long x, long y) {
-        return get((int) x, (int) y);
+        return data[(int) y][(int) x];
     }
 
     /**
@@ -192,15 +185,8 @@ public final class IntTable extends AbstractTable<Integer> {
     /**
      * Sets the value associated with the specified cell.
      */
-    public void set(int x, int y, int value) {
-        data[y][x] = value;
-    }
-
-    /**
-     * Sets the value associated with the specified cell.
-     */
     public void set(long x, long y, int value) {
-        set((int) x, (int) y, value);
+        data[(int) y][(int) x] = value;
     }
 
     /**

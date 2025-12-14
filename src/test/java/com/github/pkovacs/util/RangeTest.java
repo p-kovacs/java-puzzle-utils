@@ -129,6 +129,7 @@ class RangeTest {
 
         assertEquals(new Range(100, 234), Range.bound(list));
         assertEquals(new Range(100, 234), Range.bound(234, 100, 200));
+        assertEquals(new Range(100, 234), Range.bound(IntStream.of(234, 100, 200)));
         assertEquals(new Range(100, 100), Range.bound(100));
         assertEquals(new Range(12, 33), Range.bound(IntStream.range(12, 34).toArray()));
         assertEquals(new Range(100, 234), Range.bound(new long[] { 234, 100, 200 }));

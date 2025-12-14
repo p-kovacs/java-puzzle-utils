@@ -31,6 +31,7 @@ class Dir8Test {
         }
 
         Arrays.stream(dirs).forEach(dir -> {
+            assertEquals(dir, Dir8.fromString(dir.toString()));
             assertEquals(dir, dir.opposite().opposite());
             assertEquals(dir, dir.next().next().next().next().opposite());
             assertEquals(dir, dir.prev().prev().opposite().prev().prev());

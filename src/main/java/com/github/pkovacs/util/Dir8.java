@@ -20,7 +20,7 @@ public enum Dir8 {
             case "SW", "sw" -> SW;
             case "W", "w" -> W;
             case "NW", "nw" -> NW;
-            default -> throw new IllegalArgumentException("Unknown direction: '" + str + "'.");
+            default -> throw new IllegalArgumentException(String.format("Unknown direction: '%s'.", str));
         };
     }
 

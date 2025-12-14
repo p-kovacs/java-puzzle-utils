@@ -921,7 +921,7 @@ public class Utils {
             throw new IllegalArgumentException("Negative numbers are not supported.");
         }
 
-        return b == 0 ? a : gcd(b, a % b);
+        return (b == 0) ? a : gcd(b, a % b);
     }
 
     /**
@@ -968,7 +968,7 @@ public class Utils {
      */
     public static long gcd(Collection<? extends Number> values) {
         if (values.stream().map(Object::getClass).anyMatch(c -> c != Integer.class && c != Long.class)) {
-            throw new IllegalArgumentException("Only Integer and Long values are supported");
+            throw new IllegalArgumentException("Only Integer and Long values are supported.");
         }
 
         return gcd(values.stream().mapToLong(Number::longValue));
@@ -1029,7 +1029,7 @@ public class Utils {
      */
     public static long lcm(Collection<? extends Number> values) {
         if (values.stream().map(Object::getClass).anyMatch(c -> c != Integer.class && c != Long.class)) {
-            throw new IllegalArgumentException("Only Integer and Long values are supported");
+            throw new IllegalArgumentException("Only Integer and Long values are supported.");
         }
 
         return lcm(values.stream().mapToLong(Number::longValue));
@@ -1146,7 +1146,8 @@ public class Utils {
 
     private static <T extends Comparable<T>> void checkRange(T min, T max) {
         if (min.compareTo(max) > 0) {
-            throw new IllegalArgumentException("Minimum value " + min + " is greater than maximum value " + max + ".");
+            throw new IllegalArgumentException(
+                    String.format("Minimum value %s is greater than maximum value %s.", min, max));
         }
     }
 

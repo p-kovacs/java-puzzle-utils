@@ -219,9 +219,9 @@ public final class Pos implements Comparable<Pos> {
         if (delta.x == 0 && delta.y == 0) {
             throw new IllegalArgumentException("The positions are equal.");
         } else if (delta.x == 0) {
-            return delta.y < 0 ? Dir.N : Dir.S;
+            return (delta.y < 0) ? Dir.N : Dir.S;
         } else if (delta.y == 0) {
-            return delta.x < 0 ? Dir.W : Dir.E;
+            return (delta.x < 0) ? Dir.W : Dir.E;
         } else {
             throw new IllegalArgumentException(
                     "The positions do not lay on a common horizontal or vertical line.");
@@ -244,13 +244,13 @@ public final class Pos implements Comparable<Pos> {
         if (delta.x == 0 && delta.y == 0) {
             throw new IllegalArgumentException("The positions are equal.");
         } else if (delta.x == 0) {
-            return delta.y < 0 ? Dir8.N : Dir8.S;
+            return (delta.y < 0) ? Dir8.N : Dir8.S;
         } else if (delta.y == 0) {
-            return delta.x < 0 ? Dir8.W : Dir8.E;
+            return (delta.x < 0) ? Dir8.W : Dir8.E;
         } else if (delta.x == delta.y) {
-            return delta.x < 0 ? Dir8.NW : Dir8.SE;
+            return (delta.x < 0) ? Dir8.NW : Dir8.SE;
         } else if (delta.x == -delta.y) {
-            return delta.x < 0 ? Dir8.SW : Dir8.NE;
+            return (delta.x < 0) ? Dir8.SW : Dir8.NE;
         } else {
             throw new IllegalArgumentException(
                     "The positions do not lay on a common horizontal, vertical, or diagonal line.");
@@ -504,7 +504,7 @@ public final class Pos implements Comparable<Pos> {
 
     @Override
     public int compareTo(Pos other) {
-        return x != other.x ? Long.compare(x, other.x) : Long.compare(y, other.y);
+        return (x != other.x) ? Long.compare(x, other.x) : Long.compare(y, other.y);
     }
 
 }

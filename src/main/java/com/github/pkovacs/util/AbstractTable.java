@@ -306,7 +306,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      */
     public AbstractTable<V> mirrorHorizontally() {
         int width = width();
-        return newInstance(width, height(), (x, y) -> get0(width - 1 - x, y));
+        return newInstance(width, height(), (a, b) -> get0(width - 1 - a, b));
     }
 
     /**
@@ -314,30 +314,30 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      */
     public AbstractTable<V> mirrorVertically() {
         int height = height();
-        return newInstance(width(), height, (x, y) -> get0(x, height - 1 - y));
+        return newInstance(width(), height, (a, b) -> get0(a, height - 1 - b));
     }
 
     /**
      * Creates a new table by rotating this one to the right (clockwise).
      */
     public AbstractTable<V> rotateRight() {
-        int height = height();
-        return newInstance(height, width(), (x, y) -> get0(y, height - 1 - x));
+        int h = height();
+        return newInstance(h, width(), (a, b) -> get0(b, h - 1 - a));
     }
 
     /**
      * Creates a new table by rotating this one to the left (counter-clockwise).
      */
     public AbstractTable<V> rotateLeft() {
-        int width = width();
-        return newInstance(height(), width, (x, y) -> get0(width - 1 - y, x));
+        int w = width();
+        return newInstance(height(), w, (a, b) -> get0(w - 1 - b, a));
     }
 
     /**
      * Creates a new table by transposing this one: turns rows into columns and vice versa.
      */
     public AbstractTable<V> transpose() {
-        return newInstance(height(), width(), (x, y) -> get0(y, x));
+        return newInstance(height(), width(), (a, b) -> get0(b, a));
     }
 
     /**

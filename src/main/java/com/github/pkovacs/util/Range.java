@@ -199,7 +199,7 @@ public final class Range implements Comparable<Range> {
      * Returns true if this range overlaps with the given other range, that is, they have a non-empty intersection.
      */
     public boolean overlaps(Range other) {
-        return intersection(other).isNonEmpty();
+        return Math.max(min, other.min) <= Math.min(max, other.max);
     }
 
     /**
@@ -232,7 +232,7 @@ public final class Range implements Comparable<Range> {
      */
     public Range gap(Range other) {
         if (overlaps(other)) {
-            throw new IllegalArgumentException("Overlapping ranges: " + this + " and " + other + ".");
+            throw new IllegalArgumentException(String.format("Overlapping ranges: %s and %s.", this, other));
         }
 
         return new Range(Math.min(max, other.max) + 1, Math.max(min, other.min) - 1);
@@ -297,7 +297,7 @@ public final class Range implements Comparable<Range> {
 
     @Override
     public int compareTo(Range other) {
-        return min != other.min ? Long.compare(min, other.min) : Long.compare(max, other.max);
+        return (min != other.min) ? Long.compare(min, other.min) : Long.compare(max, other.max);
     }
 
 }

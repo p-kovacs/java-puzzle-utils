@@ -20,7 +20,7 @@ public enum Dir {
             case "e", "E", "r", "R", ">", "EAST", "east" -> E;
             case "s", "S", "d", "D", "v", "V", "SOUTH", "south" -> S;
             case "w", "W", "l", "L", "<", "WEST", "west" -> W;
-            default -> throw new IllegalArgumentException("Unknown direction: '" + str + "'.");
+            default -> throw new IllegalArgumentException(String.format("Unknown direction: '%s'.", str));
         };
     }
 
@@ -37,7 +37,7 @@ public enum Dir {
             case 'e', 'E', 'r', 'R', '>' -> E;
             case 's', 'S', 'd', 'D', 'v', 'V' -> S;
             case 'w', 'W', 'l', 'L', '<' -> W;
-            default -> throw new IllegalArgumentException("Unknown direction: '" + ch + "'.");
+            default -> throw new IllegalArgumentException(String.format("Unknown direction: '%s'.", ch));
         };
     }
 

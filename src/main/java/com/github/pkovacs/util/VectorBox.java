@@ -217,7 +217,7 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
         }
 
         int cy = y.compareTo(other.y);
-        return cy != 0 ? cy : z.compareTo(other.z);
+        return (cy != 0) ? cy : z.compareTo(other.z);
     }
 
 }

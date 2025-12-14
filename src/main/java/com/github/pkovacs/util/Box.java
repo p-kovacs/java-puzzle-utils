@@ -205,7 +205,7 @@ public record Box(Range x, Range y) implements Comparable<Box> {
     @Override
     public int compareTo(Box other) {
         int c = x.compareTo(other.x);
-        return c != 0 ? c : y.compareTo(other.y);
+        return (c != 0) ? c : y.compareTo(other.y);
     }
 
 }

@@ -128,6 +128,7 @@ public final class Dijkstra {
                 return Optional.of(prev);
             }
             if (decreased.contains(prevNode) && !processed.add(prevNode)) {
+                // Skip this node, it has already been processed with a smaller distance
                 continue;
             }
 
@@ -140,6 +141,7 @@ public final class Dijkstra {
                     results.put(node, path);
                     queue.add(path);
                     if (current != null) {
+                        // Mark that this node has been added to the queue multiple times
                         decreased.add(node);
                     }
                 }

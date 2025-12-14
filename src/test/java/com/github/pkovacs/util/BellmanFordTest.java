@@ -50,7 +50,7 @@ class BellmanFordTest extends AbstractShortestPathTest {
     @Test
     void testWithMultipleSources() {
         var paths = BellmanFord.findPathsFromAny(
-                i -> i >= 0 ? Stream.of(new Edge<>(i - 3, 1), new Edge<>(i - 7, 2)) : Stream.of(),
+                i -> (i >= 0) ? Stream.of(new Edge<>(i - 3, 1), new Edge<>(i - 7, 2)) : Stream.of(),
                 IntStream.range(82, 100).boxed());
 
         assertTrue(paths.containsKey(42));

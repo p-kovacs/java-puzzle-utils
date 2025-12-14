@@ -83,9 +83,7 @@ class TableTest extends AbstractTableTest<String> {
 
     @Override
     Table<String> createTestTable(int width, int height) {
-        var table = new Table<String>(width, height);
-        table.cells().forEach(p -> table.set(p, String.valueOf((char) ('A' + p.y)) + (p.x + 1)));
-        return table;
+        return new Table<>(width, height, p -> String.valueOf((char) ('A' + p.y)) + (p.x + 1));
     }
 
 }

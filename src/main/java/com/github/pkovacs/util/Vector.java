@@ -327,7 +327,7 @@ public final class Vector implements Comparable<Vector> {
         }
 
         int cy = Long.compare(y, other.y);
-        return cy != 0 ? cy : Long.compare(z, other.z);
+        return (cy != 0) ? cy : Long.compare(z, other.z);
     }
 
 }

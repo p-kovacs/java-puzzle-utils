@@ -7,9 +7,12 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * A simple but efficient array-based backtracking algorithm. We assume that the search tree consists of a fixed
- * number of levels, and each level can be represented by an integer range of the same size. Typical examples
- * include the eight queens puzzle and finding permutations of a collection.
+ * A simple array-based backtracking algorithm. We assume that the search tree consists of a fixed number of levels,
+ * and each level can be represented by an integer range of the same size. Typical examples include the eight queens
+ * puzzle and finding permutations of a collection.
+ * <p>
+ * Warning: a specific recursive implementation is more suitable for more general problems, where the number of levels
+ * or the value ranges at each level may vary during the search.
  */
 public final class Backtracking {
 
@@ -139,10 +142,11 @@ public final class Backtracking {
     }
 
     /**
-     * Checks if a partial solution can be accepted during the {@link Backtracking} algorithm.
+     * Functional interface of a predicate that determines if a partial solution can be accepted during the
+     * {@link Backtracking} algorithm.
      * <p>
      * Such a partial solution is represented by an {@code int} array and the index {@code k} of the current element
-     * to be checked. That is,we assume that previous calls of the predicate accepted prefixes of the array up to
+     * to be checked. That is, we assume that previous calls of the predicate accepted prefixes of the array up to
      * index {@code k - 1}, and only the element with index {@code k} is to be checked now with respect to the
      * previous elements. The algorithm ensures that the elements are within the feasible range up to index {@code k},
      * only the additional problem-specific conditions have to be checked by the predicate.

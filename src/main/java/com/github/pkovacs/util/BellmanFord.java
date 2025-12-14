@@ -7,9 +7,9 @@ import java.util.stream.Stream;
 
 /**
  * Implements an efficient version of the Bellman-Ford algorithm, which is known as the
- * <a href="https://en.wikipedia.org/wiki/Shortest_Path_Faster_Algorithm">SPFA algorithm</a> for finding shortest
- * paths in weighted graphs. This algorithm is significantly slower than {@link Dijkstra}, but it also supports
- * negative edge weights. However, the graph must not contain a <i>directed cycle of negative total weight</i>.
+ * <a href="https://en.wikipedia.org/wiki/Shortest_Path_Faster_Algorithm">SPFA algorithm</a> for finding the shortest
+ * paths between nodes in weighted graphs. This algorithm is significantly slower than {@link Dijkstra}, but it also
+ * supports negative edge weights. However, the graph must not contain a <i>directed cycle of negative total weight</i>.
  * The current implementation does not terminate if such a cycle is reachable from the source node(s).
  * <p>
  * The input is a directed or undirected {@link WeightedGraph} and one or more source nodes.

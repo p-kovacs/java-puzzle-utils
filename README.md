@@ -51,8 +51,7 @@ which can be practical for solving coding puzzles (besides the tools provided in
     * `Multimaps`, `Multisets` - related utils (collectors, filtering, etc.)
 * Other
     * `BiMap`, `HashBiMap`
-    * `Range`
-    * `RangeSet`
+    * `Range`, `RangeSet`
     * `Table`, `HashedBasedTable`, `TreeBasedTable`
 * `LongMath` (or `IntMath`)
     * `gcd(long, long)` - greatest common divisor

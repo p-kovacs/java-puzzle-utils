@@ -98,7 +98,7 @@ public final class VectorD implements Comparable<VectorD> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of the main neighbors of this vector.
+     * Returns a lexicographically ordered stream of the main neighbors of this vector.
      * The stream contains {@code 2 * dim()} vectors, and for each returned vector {@code v},
      * {@code this.dist1(v) == 1}.
      */
@@ -107,7 +107,7 @@ public final class VectorD implements Comparable<VectorD> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of this vector and its main neighbors.
+     * Returns a lexicographically ordered stream of this vector and its main neighbors.
      * The stream contains {@code 2 * dim() + 1} vectors, and for each returned vector {@code v},
      * {@code this.dist1(v) <= 1}.
      */
@@ -124,7 +124,7 @@ public final class VectorD implements Comparable<VectorD> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of the "extended" neighbors of this vector.
+     * Returns a lexicographically ordered stream of the "extended" neighbors of this vector.
      * The stream contains {@code 3^dim() - 1} vectors, and for each returned vector {@code v},
      * {@code this.distMax(v) == 1}.
      */
@@ -133,7 +133,7 @@ public final class VectorD implements Comparable<VectorD> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of this vector and its "extended" neighbors.
+     * Returns a lexicographically ordered stream of this vector and its "extended" neighbors.
      * The stream contains {@code 3^dim()} vectors, and for each returned vector {@code v},
      * {@code this.distMax(v) <= 1}.
      */

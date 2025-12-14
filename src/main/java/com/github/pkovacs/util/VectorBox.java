@@ -179,7 +179,7 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
     }
 
     /**
-     * Returns a lexicographically sorted stream of the vectors within this vector box. If the box is non-empty, then
+     * Returns a lexicographically ordered stream of the vectors within this vector box. If the box is non-empty, then
      * the first element of the stream is {@link #min()}, and the last element is {@link #max()}. Otherwise, an empty
      * stream is returned. The elements are generated on-the-fly as the stream is processed.
      */
@@ -196,7 +196,7 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
     }
 
     /**
-     * Returns a lexicographically sorted list of the vectors within this vector box. If the box is non-empty, then
+     * Returns a lexicographically ordered list of the vectors within this vector box. If the box is non-empty, then
      * the first element of the list is {@link #min()}, and the last element is {@link #max()}. Otherwise, an empty
      * list is returned.
      */

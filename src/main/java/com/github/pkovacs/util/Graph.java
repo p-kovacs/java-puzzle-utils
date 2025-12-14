@@ -14,7 +14,7 @@ import java.util.stream.Stream;
  * this relation must be symmetric.
  * <p>
  * This is a simplistic approach that makes it as easy and flexible as possible to define graphs when solving coding
- * puzzles (e.g., with lambda expressions or method references). On the other hand, the collection of all nodes is
+ * puzzles (e.g., using lambda expressions or method references). On the other hand, the collection of all nodes is
  * not available via this interface, so the algorithms require one or more nodes to be specified explicitly.
  * <p>
  * The {@link #of Graph.of} static factory methods can be used to create graphs.
@@ -39,7 +39,7 @@ public interface Graph<T> {
     /**
      * Wraps the given neighbor provider function as a graph.
      * <p>
-     * In fact, the function itself can also be used as a graph, but this factory method allows the usage of
+     * In fact, the function itself can also be used as a graph directly, but this factory method allows the usage of
      * additional methods of this interface, e.g., to filter nodes or edges.
      */
     static <T> Graph<T> of(Function<? super T, ? extends Stream<T>> neighborProvider) {
@@ -47,7 +47,7 @@ public interface Graph<T> {
     }
 
     /**
-     * Wraps the given map as a graph. Changes in the map are reflected in the returned graph.
+     * Wraps the given map as a graph. Changes to the map will be reflected in the returned graph.
      */
     static <T> Graph<T> of(Map<? super T, ? extends Collection<T>> map) {
         return u -> map.get(u).stream();

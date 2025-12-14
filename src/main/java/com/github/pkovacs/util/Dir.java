@@ -28,7 +28,7 @@ public enum Dir {
      * Returns the direction corresponding to the given character.
      *
      * @param ch the direction character. One of 'N' (north), 'E' (east), 'S' (south), 'W' (west),
-     *         'U' (up), 'R' (right), 'D' (down), 'L' (left), '^' (up), '>' (right), 'v' (down), '<' (left),
+     *         'U' (up), 'R' (right), 'D' (down), 'L' (left), '^' (up), '&gt;' (right), 'v' (down), '&lt;' (left),
      *         and their lowercase variants.
      */
     public static Dir fromChar(char ch) {

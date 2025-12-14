@@ -8,17 +8,16 @@ import java.util.stream.Stream;
 
 /**
  * Represents a table (or matrix) with fixed number of columns and rows. This class is essentially a wrapper for a
- * {@code V[][]} array providing various convenient methods to access and modify the data. A cell of the table
- * is identified by a {@link Pos} object or two integer indices, and it has an associated value.
- * Most methods of this class are defined in {@link AbstractTable}.
+ * {@code V[][]} array providing various methods to access and modify the data. A cell of the table is identified by
+ * a {@link Pos} object or two integer indices, and it has an associated value. Most methods of this class are defined
+ * in {@link AbstractTable}.
  * <p>
  * WARNING: in accordance with {@link Pos}, the cells are accessed by {@code (x,y)} indices, that is, in (column,row)
  * order, like the pixels of an image or screen. This is in contrast with the usual (row,column) indexing of matrices.
  * That is, if you create a table from a matrix {@code V[][] m}, then {@code get(x, y)} will return the element
- * {@code m[y][x]}. You should be aware of this when working with tables.
+ * {@code m[y][x]}. You should pay attention to this when working with tables.
  * <p>
- * The {@code equals} and {@code hashCode} methods rely on deep equality check, and the {@code toString} method
- * provides a formatted result, which can be useful for debugging.
+ * The {@code equals} and {@code hashCode} methods rely on deep equality check.
  * <p>
  * For storing a table of {@code int} or {@code char} values, use {@link IntTable} or {@link CharTable}, respectively,
  * instead of this general class. Furthermore, if your table is "sparse", consider using a {@code Map} with
@@ -33,8 +32,8 @@ public final class Table<V> extends AbstractTable<V> {
     private final Object[][] data;
 
     /**
-     * Creates a new table as a deep copy of the given {@code V[][]} matrix.
-     * The "rows" of the given matrix must have the same length.
+     * Creates a new table as a deep copy of the given {@code V[][]} matrix (only the references to the stored
+     * values are copied). The arrays (rows) in the given matrix must have the same length.
      */
     public Table(V[][] data) {
         if (Arrays.stream(data).anyMatch(row -> row.length != data[0].length)) {
@@ -48,7 +47,7 @@ public final class Table<V> extends AbstractTable<V> {
     }
 
     /**
-     * Creates a new table as a deep copy of the given table.
+     * Creates a new table as a deep copy of the given table (only the references to the stored values are copied).
      */
     public Table(Table<? extends V> other) {
         data = new Object[other.data.length][];

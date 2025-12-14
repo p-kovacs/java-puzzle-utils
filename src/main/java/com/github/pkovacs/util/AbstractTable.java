@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 /**
  * Abstract base class of table (or matrix) data structures. A table has a fixed number of columns and rows.
  * A cell of a table is identified by a {@link Pos} object or two integer indices, and it has an associated value.
+ * For more information, see the specific subclasses: {@link IntTable}, {@link CharTable}, and {@link Table}.
  *
  * @param <V> the type of the values associated with the cells of this table
  * @see IntTable
@@ -31,7 +32,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     public abstract int height();
 
     /**
-     * Returns true if this range is empty, that is, {@code max < min}.
+     * Returns true if this table is empty.
      */
     public final boolean isEmpty() {
         return size() == 0;
@@ -80,7 +81,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns a list of all cells in this table. The list is ordered row by row (not lexicographically) to provide
+     * Returns the list of all cells in this table. The list is ordered row by row (not lexicographically) to provide
      * faster access to the associated values for large tables.
      */
     public final List<Pos> cellList() {
@@ -121,42 +122,42 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns a lexicographically sorted stream of the cells in the specified column of this table.
+     * Returns a lexicographically ordered stream of the cells in the specified column of this table.
      */
     public final Stream<Pos> col(int x) {
         return IntStream.range(0, height()).mapToObj(y -> new Pos(x, y));
     }
 
     /**
-     * Returns a lexicographically sorted stream of the cells in the first column of this table.
+     * Returns a lexicographically ordered stream of the cells in the first column of this table.
      */
     public Stream<Pos> firstCol() {
         return col(0);
     }
 
     /**
-     * Returns a lexicographically sorted stream of the cells in the last column of this table.
+     * Returns a lexicographically ordered stream of the cells in the last column of this table.
      */
     public Stream<Pos> lastCol() {
         return col(width() - 1);
     }
 
     /**
-     * Returns a lexicographically sorted stream of the cells in the specified row of this table.
+     * Returns a lexicographically ordered stream of the cells in the specified row of this table.
      */
     public final Stream<Pos> row(int y) {
         return IntStream.range(0, width()).mapToObj(x -> new Pos(x, y));
     }
 
     /**
-     * Returns a lexicographically sorted stream of the cells in the first row of this table.
+     * Returns a lexicographically ordered stream of the cells in the first row of this table.
      */
     public Stream<Pos> firstRow() {
         return row(0);
     }
 
     /**
-     * Returns a lexicographically sorted stream of the cells in the last row of this table.
+     * Returns a lexicographically ordered stream of the cells in the last row of this table.
      */
     public Stream<Pos> lastRow() {
         return row(height() - 1);
@@ -179,34 +180,34 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns a lexicographically sorted stream of the main (side-adjacent) neighbors of the given cell
-     * within this table. Only those cells are included that are contained in this table (at most 4 positions).
+     * Returns a lexicographically ordered stream of the main (side-adjacent) neighbors of the given cell
+     * within this table. Only those cells are included that are contained in this table (at most 4 cells).
      */
     public final Stream<Pos> neighbors(Pos pos) {
         return pos.neighbors().filter(this::containsCell);
     }
 
     /**
-     * Returns a lexicographically sorted stream of the given cell and its main (side-adjacent) neighbors
-     * within this table. Only those cells are included that are contained in this table (at most 5 positions).
+     * Returns a lexicographically ordered stream of the given cell and its main (side-adjacent) neighbors
+     * within this table. Only those cells are included that are contained in this table (at most 5 cells).
      */
     public final Stream<Pos> neighborsAndSelf(Pos pos) {
         return pos.neighborsAndSelf().filter(this::containsCell);
     }
 
     /**
-     * Returns a lexicographically sorted stream of the "extended" neighbors of the given cell within this table
+     * Returns a lexicographically ordered stream of the "extended" neighbors of the given cell within this table
      * (also including the diagonal ones). Only those cells are included that are contained in this table
-     * (at most 8 positions).
+     * (at most 8 cells).
      */
     public final Stream<Pos> neighbors8(Pos cell) {
         return cell.neighbors8().filter(this::containsCell);
     }
 
     /**
-     * Returns a lexicographically sorted stream of the given cell and its "extended" neighbors within this table
+     * Returns a lexicographically ordered stream of the given cell and its "extended" neighbors within this table
      * (also including the diagonal ones). Only those cells are included that are contained in this table
-     * (at most 9 positions).
+     * (at most 9 cells).
      */
     public final Stream<Pos> neighbors8AndSelf(Pos cell) {
         return cell.neighbors8AndSelf().filter(this::containsCell);
@@ -301,7 +302,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Creates a new table by mirroring this one horizontally: y indices remain the same, while x indices are flipped.
+     * Creates a new table by mirroring this one horizontally: x indices are flipped while y indices remain unchanged.
      */
     public AbstractTable<V> mirrorHorizontally() {
         int width = width();
@@ -309,7 +310,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Creates a new table by mirroring this one vertically: x indices remain the same, while y indices are flipped.
+     * Creates a new table by mirroring this one vertically: y indices are flipped while x indices remain unchanged.
      */
     public AbstractTable<V> mirrorVertically() {
         int height = height();
@@ -340,7 +341,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns a new table by extending this one with the given amount uniformly in all directions.
+     * Returns a new table by extending this one with the given amount uniformly in all four directions.
      * Negative amount means shrinking. Newly added cells will be assigned with the given fill value.
      */
     public AbstractTable<V> extend(int delta, V fillValue) {

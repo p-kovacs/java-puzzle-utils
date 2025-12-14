@@ -196,7 +196,7 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Returns true if this range overlaps with the given other range (they have a non-empty intersection).
+     * Returns true if this range overlaps with the given other range, that is, they have a non-empty intersection.
      */
     public boolean overlaps(Range other) {
         return intersection(other).isNonEmpty();

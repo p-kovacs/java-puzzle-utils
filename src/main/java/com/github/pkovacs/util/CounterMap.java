@@ -33,7 +33,7 @@ public final class CounterMap<K> extends HashMap<K, Long> {
 
     /**
      * Associates the given value with the given key. This method uses the standard {@link #put(Object, Long)}
-     * method, but it can also be called with {@code int} parameters directly.
+     * method, but it can also be called with {@code int} and {@code Integer} parameters directly.
      */
     public void put(K key, long value) {
         put(key, Long.valueOf(value));

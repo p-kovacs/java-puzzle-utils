@@ -8,19 +8,17 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 /**
- * Implements the BFS (breadth-first search) algorithm for traversing graphs and finding shortest paths
- * (in terms of the number of edges).
+ * Implements the BFS (breadth-first search) algorithm for traversing a graph and finding the shortest paths
+ * between nodes (in terms of the number of edges).
  * <p>
  * The input is a directed or undirected {@link Graph} and one or more source nodes. For each execution of
  * the algorithm, it advances from any node of the graph at most once.
  * <p>
  * Some methods also take a target predicate as an argument in order to find a path to a single target node
- * instead of all nodes. In this case, the algorithm terminates when one of the shortest paths is found for a
- * target node having minimum distance from the (nearest) source node. This way, paths can also be searched for
+ * instead of all reachable nodes. In this case, the algorithm terminates when one of the shortest paths is found
+ * for a target node having minimum distance from the (nearest) source node. This way, paths can also be searched for
  * in huge or (theoretically) infinite graphs provided that the nodes and edges are generated on-the-fly when
- * requested by the algorithm. For example, the nodes and edges might represent the feasible states and steps of
- * a game or a combinatorial problem, respectively, and we might not be able to or do not want to enumerate all
- * possible (and reachable) states in advance.
+ * requested by the algorithm.
  *
  * @see Dijkstra
  * @see BellmanFord
@@ -40,7 +38,8 @@ public final class Bfs {
      * @param targetPredicate a predicate that returns true for the target node(s). It can accept multiple
      *         nodes, in which case one of the shortest paths to one of the nearest target nodes is to be found.
      *         For a single target node {@code t}, you can simply use {@code t::equals}.
-     * @return the distance (number of edges) along a shortest path from the source node to the nearest target node.
+     * @return the distance (number of edges) along the shortest path(s) from the source node to the nearest target
+     *         node.
      * @throws java.util.NoSuchElementException if no target nodes are reachable from the source node.
      */
     public static <T> long dist(Graph<T> graph, T source, Predicate<? super T> targetPredicate) {
@@ -56,7 +55,7 @@ public final class Bfs {
      * @param targetPredicate a predicate that returns true for the target node(s). It can accept multiple
      *         nodes, in which case one of the shortest paths to one of the nearest target nodes is to be found.
      *         For a single target node {@code t}, you can simply use {@code t::equals}.
-     * @return a shortest {@link Path} to the nearest target node or an empty optional if no target nodes are
+     * @return the found shortest {@link Path} to the nearest target node or an empty optional if no target nodes are
      *         reachable from the source node.
      */
     public static <T> Optional<Path<T>> findPath(Graph<T> graph, T source, Predicate<? super T> targetPredicate) {
@@ -72,8 +71,8 @@ public final class Bfs {
      * @param targetPredicate a predicate that returns true for the target node(s). It can accept multiple
      *         nodes, in which case one of the shortest paths to one of the nearest target nodes is to be found.
      *         For a single target node {@code t}, you can simply use {@code t::equals}.
-     * @return a shortest {@link Path} to the nearest target node or an empty optional if no target nodes are
-     *         reachable from the source nodes.
+     * @return the found shortest {@link Path} from a source node to the nearest target node or an empty optional
+     *         if no target nodes are reachable from the source nodes.
      */
     public static <T> Optional<Path<T>> findPathFromAny(Graph<T> graph, Stream<? extends T> sources,
             Predicate<? super T> targetPredicate) {
@@ -108,6 +107,7 @@ public final class Bfs {
 
     private static <T> Optional<Path<T>> run(Graph<T> graph, Stream<? extends T> sources,
             Predicate<? super T> targetPredicate, HashMap<T, Path<T>> results) {
+
         var queue = new ArrayDeque<Path<T>>();
         sources.forEach(s -> {
             var path = new Path<T>(s, 0, null);

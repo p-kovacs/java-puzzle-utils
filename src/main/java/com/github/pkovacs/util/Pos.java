@@ -112,7 +112,8 @@ public final class Pos implements Comparable<Pos> {
      * <i>downward</i> (to the south). That is, {@code (0,0)} represents the <i>top</i> left position among
      * the ones with non-negative coordinates.
      * <p>
-     * If the y-axis is directed <i>upward</i> (to the north), then you can use {@link Dir#mirrorVertically()}.
+     * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
+     * {@link Dir#mirrorVertically()}.
      */
     public Pos neighbor(Dir dir) {
         return plus(dir, 1);
@@ -123,7 +124,8 @@ public final class Pos implements Comparable<Pos> {
      * that the y-axis is directed <i>downward</i> (to the south). That is, {@code (0,0)} represents the <i>top</i>
      * left position among the ones with non-negative coordinates.
      * <p>
-     * If the y-axis is directed <i>upward</i> (to the north), then you can use {@link Dir8#mirrorVertically()}.
+     * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
+     * {@link Dir8#mirrorVertically()}.
      */
     public Pos neighbor8(Dir8 dir) {
         return plus(dir, 1);
@@ -142,7 +144,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of the 4 main neighbors of this position.
+     * Returns a lexicographically ordered stream of the 4 main neighbors of this position.
      */
     public Stream<Pos> neighbors() {
         return Stream.of(
@@ -154,7 +156,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of this position and its 4 main neighbors.
+     * Returns a lexicographically ordered stream of this position and its 4 main neighbors.
      */
     public Stream<Pos> neighborsAndSelf() {
         return Stream.of(
@@ -167,7 +169,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of the 8 "extended" neighbors of this position (also including
+     * Returns a lexicographically ordered stream of the 8 "extended" neighbors of this position (also including
      * the diagonal ones).
      */
     public Stream<Pos> neighbors8() {
@@ -184,7 +186,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of this position and its 8 "extended" neighbors (also including
+     * Returns a lexicographically ordered stream of this position and its 8 "extended" neighbors (also including
      * the diagonal ones).
      */
     public Stream<Pos> neighbors8AndSelf() {
@@ -206,7 +208,8 @@ public final class Pos implements Comparable<Pos> {
      * (to the south). That is, {@code (0,0)} represents the <i>top</i> left position among the ones with
      * non-negative coordinates.
      * <p>
-     * If the y-axis is directed <i>upward</i> (to the north), then you can use {@link Dir#mirrorVertically()}.
+     * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
+     * {@link Dir#mirrorVertically()}.
      *
      * @throws IllegalArgumentException if this position and the given position are equal or do not lay on a
      *         common horizontal or vertical line.
@@ -230,7 +233,8 @@ public final class Pos implements Comparable<Pos> {
      * (to the south). That is, {@code (0,0)} represents the <i>top</i> left position among the ones with
      * non-negative coordinates.
      * <p>
-     * If the y-axis is directed <i>upward</i> (to the north), then you can use {@link Dir8#mirrorVertically()}.
+     * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
+     * {@link Dir#mirrorVertically()}.
      *
      * @throws IllegalArgumentException if this position and the given position are equal or do not lay on a
      *         common horizontal, vertical, or diagonal line.
@@ -282,7 +286,8 @@ public final class Pos implements Comparable<Pos> {
      * of the stream is the corresponding neighbor of this position, the next element is the subsequent position in
      * the same direction (applying the same changes to the x and y coordinates), and so on.
      * <p>
-     * If the y-axis is directed <i>upward</i> (to the north), then you can use {@link Dir#mirrorVertically()}.
+     * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
+     * {@link Dir#mirrorVertically()}.
      */
     public Stream<Pos> ray(Dir dir) {
         return ray(neighbor(dir));
@@ -294,7 +299,8 @@ public final class Pos implements Comparable<Pos> {
      * of the stream is the corresponding neighbor of this position, the next element is the subsequent position in
      * the same direction (applying the same changes to the x and y coordinates), and so on.
      * <p>
-     * If the y-axis is directed <i>upward</i> (to the north), then you can use {@link Dir8#mirrorVertically()}.
+     * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
+     * {@link Dir#mirrorVertically()}.
      */
     public Stream<Pos> ray(Dir8 dir) {
         return ray(neighbor8(dir));

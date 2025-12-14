@@ -145,7 +145,7 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of the 6 main neighbors of this vector.
+     * Returns a lexicographically ordered stream of the 6 main neighbors of this vector.
      * For each returned vector {@code v}, {@code this.dist1(v) == 1}.
      */
     public Stream<Vector> neighbors() {
@@ -160,7 +160,7 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of this vector and its 6 main neighbors.
+     * Returns a lexicographically ordered stream of this vector and its 6 main neighbors.
      * For each returned vector {@code v}, {@code this.dist1(v) == 1}.
      */
     public Stream<Vector> neighborsAndSelf() {
@@ -176,7 +176,7 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of the 26 "extended" neighbors of this vector.
+     * Returns a lexicographically ordered stream of the 26 "extended" neighbors of this vector.
      * For each returned vector {@code v}, {@code this.distMax(v) == 1}.
      */
     public Stream<Vector> extendedNeighbors() {
@@ -184,7 +184,7 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
-     * Returns a lexicographically sorted stream of this vector and its 26 "extended" neighbors.
+     * Returns a lexicographically ordered stream of this vector and its 26 "extended" neighbors.
      * For each returned vector {@code v}, {@code this.distMax(v) <= 1}.
      */
     public Stream<Vector> extendedNeighborsAndSelf() {

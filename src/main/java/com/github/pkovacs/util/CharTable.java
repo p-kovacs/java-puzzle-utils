@@ -12,9 +12,9 @@ import java.util.stream.Stream;
 
 /**
  * Represents a table (or matrix) of {@code char} values with fixed number of columns and rows. This class is
- * essentially a wrapper for a {@code char[][]} array providing various convenient methods to access and modify
- * the data. A cell of the table is identified by a {@link Pos} object or two integer indices, and it has an
- * associated {@code char} value.
+ * essentially a wrapper for a {@code char[][]} array providing various methods to access and modify the data.
+ * A cell of the table is identified by a {@link Pos} object or two integer indices, and it has an associated
+ * {@code char} value.
  * <p>
  * This class is the primitive type specialization of {@link Table} for {@code char}. Most methods are defined in
  * {@link AbstractTable}.
@@ -22,10 +22,10 @@ import java.util.stream.Stream;
  * WARNING: in accordance with {@link Pos}, the cells are accessed by {@code (x,y)} indices, that is, in (column,row)
  * order, like the pixels of an image or screen. This is in contrast with the usual (row,column) indexing of matrices.
  * That is, if you create a table from a matrix {@code char[][] m}, then {@code get(x, y)} will return the element
- * {@code m[y][x]}. You should be aware of this when working with tables.
+ * {@code m[y][x]}. You should pay attention to this when working with tables.
  * <p>
  * The {@code equals} and {@code hashCode} methods rely on deep equality check, and the {@code toString} method
- * provides a nicely formatted compact result, which can be useful for debugging.
+ * provides a nicely formatted compact result.
  * <p>
  * If your table is "sparse", consider using a {@code Map} with {@link Pos} keys (or Guava's {@code Table})
  * instead of this class.
@@ -38,8 +38,8 @@ public final class CharTable extends AbstractTable<Character> {
     private final char[][] data;
 
     /**
-     * Creates a new table as a deep copy of the given {@code char[][]} matrix.
-     * The "rows" of the given matrix must have the same length.
+     * Creates a new table as a deep copy of the given {@code char[][]} matrix. The arrays (rows) in the given matrix
+     * must have the same length.
      */
     public CharTable(char[][] data) {
         if (Arrays.stream(data).anyMatch(row -> row.length != data[0].length)) {
@@ -47,13 +47,6 @@ public final class CharTable extends AbstractTable<Character> {
         }
 
         this.data = Utils.deepCopyOf(data);
-    }
-
-    /**
-     * Creates a new table as a deep copy of the given other table.
-     */
-    public CharTable(CharTable other) {
-        this(other.data);
     }
 
     /**
@@ -66,6 +59,13 @@ public final class CharTable extends AbstractTable<Character> {
         }
 
         this.data = data.stream().map(String::toCharArray).toArray(char[][]::new);
+    }
+
+    /**
+     * Creates a new table as a deep copy of the given other table.
+     */
+    public CharTable(CharTable other) {
+        this(other.data);
     }
 
     /**
@@ -118,8 +118,8 @@ public final class CharTable extends AbstractTable<Character> {
      * The cells of the returned table correspond to the
      * <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box">minimum bounding box</a> of the keys of the given
      * map shifted appropriately so that the top left position of the bounding box becomes {@code (0,0)}. The cells
-     * corresponding to the map keys are assigned according to the map, while other cells are assigned the given
-     * {@code fillValue}.
+     * corresponding to the keys in the map are assigned according to the map, while other cells are assigned the
+     * given {@code fillValue}.
      */
     public static CharTable wrap(Map<Pos, Character> map, char fillValue) {
         return wrap(map.keySet(), map::get, fillValue);

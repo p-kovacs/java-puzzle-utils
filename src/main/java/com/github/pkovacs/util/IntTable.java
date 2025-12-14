@@ -10,9 +10,9 @@ import java.util.stream.IntStream;
 
 /**
  * Represents a table (or matrix) of {@code int} values with fixed number of columns and rows. This class is
- * essentially a wrapper for an {@code int[][]} array providing various convenient methods to access and modify
- * the data. A cell of the table is identified by a {@link Pos} object or two integer indices, and it has an
- * associated {@code int} value.
+ * essentially a wrapper for an {@code int[][]} array providing various methods to access and modify the data.
+ * A cell of the table is identified by a {@link Pos} object or two integer indices, and it has an associated
+ * {@code int} value.
  * <p>
  * This class is the primitive type specialization of {@link Table} for {@code int}. Most methods are defined in
  * {@link AbstractTable}.
@@ -20,11 +20,10 @@ import java.util.stream.IntStream;
  * WARNING: in accordance with {@link Pos}, the cells are accessed by {@code (x,y)} indices, that is, in (column,row)
  * order, like the pixels of an image or screen. This is in contrast with the usual (row,column) indexing of matrices.
  * That is, if you create a table from a matrix {@code int[][] m}, then {@code get(x, y)} will return the element
- * {@code m[y][x]}. You should be aware of this when working with tables.
+ * {@code m[y][x]}. You should pay attention to this when working with tables.
  * <p>
  * The {@code equals} and {@code hashCode} methods rely on deep equality check, and the {@code toString} method
- * provides a nicely formatted result, with the values aligned in columns appropriately, which can be useful for
- * debugging.
+ * provides a nicely formatted result with the values aligned in columns appropriately.
  * <p>
  * If your table is "sparse", consider using a {@code Map} with {@link Pos} keys (or Guava's {@code Table})
  * instead of this class.
@@ -37,8 +36,8 @@ public final class IntTable extends AbstractTable<Integer> {
     private final int[][] data;
 
     /**
-     * Creates a new table as a deep copy of the given {@code int[][]} matrix.
-     * The "rows" of the given matrix must have the same length.
+     * Creates a new table as a deep copy of the given {@code int[][]} matrix. The arrays (rows) in the given matrix
+     * must have the same length.
      */
     public IntTable(int[][] data) {
         if (Arrays.stream(data).anyMatch(row -> row.length != data[0].length)) {
@@ -112,8 +111,8 @@ public final class IntTable extends AbstractTable<Integer> {
      * The cells of the returned table correspond to the
      * <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box">minimum bounding box</a> of the keys of the given
      * map shifted appropriately so that the top left position of the bounding box becomes {@code (0,0)}. The cells
-     * corresponding to the map keys are assigned according to the map, while other cells are assigned the given
-     * {@code fillValue}.
+     * corresponding to the keys in the map are assigned according to the map, while other cells are assigned the
+     * given {@code fillValue}.
      */
     public static IntTable wrap(Map<Pos, Integer> map, int fillValue) {
         return wrap(map.keySet(), map::get, fillValue);

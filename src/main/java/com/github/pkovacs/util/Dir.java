@@ -11,15 +11,16 @@ public enum Dir {
     /**
      * Returns the direction corresponding to the given string.
      *
-     * @param the direction string. One of "NORTH", "EAST", "SOUTH", "WEST", and their lowercase variants, or
-     *         one of the characters accepted by {@link #fromChar(char)}.
+     * @param str the direction string. Accepted values: "NORTH", "EAST", "SOUTH", "WEST", "UP", "RIGHT",
+     *         "DOWN", "LEFT", their lowercase variants, and the single-character representations accepted by
+     *         {@link #fromChar(char)}.
      */
     public static Dir fromString(String str) {
         return switch (str) {
-            case "n", "N", "u", "U", "^", "NORTH", "north" -> N;
-            case "e", "E", "r", "R", ">", "EAST", "east" -> E;
-            case "s", "S", "d", "D", "v", "V", "SOUTH", "south" -> S;
-            case "w", "W", "l", "L", "<", "WEST", "west" -> W;
+            case "n", "N", "u", "U", "^", "NORTH", "north", "UP", "up" -> N;
+            case "e", "E", "r", "R", ">", "EAST", "east", "RIGHT", "right" -> E;
+            case "s", "S", "d", "D", "v", "V", "SOUTH", "south", "DOWN", "down" -> S;
+            case "w", "W", "l", "L", "<", "WEST", "west", "LEFT", "left" -> W;
             default -> throw new IllegalArgumentException(String.format("Unknown direction: '%s'.", str));
         };
     }

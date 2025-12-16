@@ -136,7 +136,7 @@ public final class Pos implements Comparable<Pos> {
      * <i>downward</i> (to the south). That is, {@code (0,0)} represents the <i>top</i> left position among
      * the ones with non-negative coordinates.
      *
-     * @param dir the direction character. One of 'N' (north), 'E' (east), 'S' (south), 'W' (west),
+     * @param dir the direction character. Accepted values: 'N' (north), 'E' (east), 'S' (south), 'W' (west),
      *         'U' (up), 'R' (right), 'D' (down), 'L' (left), and their lowercase variants.
      */
     public Pos neighbor(char dir) {

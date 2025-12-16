@@ -14,7 +14,11 @@ class DirTest {
         Map.of("NORTH", Dir.N, "EAST", Dir.E, "SOUTH", Dir.S, "WEST", Dir.W,
                         "north", Dir.N, "east", Dir.E, "south", Dir.S, "west", Dir.W)
                 .forEach((str, dir) -> assertEquals(dir, Dir.fromString(str)));
-        Map.of("N", Dir.N, "E", Dir.E, "S", Dir.S, "W", Dir.W)
+        Map.of("UP", Dir.N, "RIGHT", Dir.E, "DOWN", Dir.S, "LEFT", Dir.W,
+                        "up", Dir.N, "right", Dir.E, "down", Dir.S, "left", Dir.W)
+                .forEach((str, dir) -> assertEquals(dir, Dir.fromString(str)));
+        Map.of("N", Dir.N, "E", Dir.E, "S", Dir.S, "W", Dir.W,
+                        "n", Dir.N, "e", Dir.E, "s", Dir.S, "w", Dir.W)
                 .forEach((str, dir) -> assertEquals(dir, Dir.fromString(str)));
         Map.of("U", Dir.N, "R", Dir.E, "D", Dir.S, "L", Dir.W,
                         "^", Dir.N, ">", Dir.E, "v", Dir.S, "<", Dir.W)

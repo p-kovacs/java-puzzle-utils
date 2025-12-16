@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
@@ -48,6 +49,22 @@ class GraphTest {
         assertEquals(11, subgraph4.neighbors(0).count());
         assertEquals(11, subgraph4.neighbors(4).count());
         assertEquals(11, subgraph4.neighbors(23).count());
+    }
+
+    @Test
+    void testMapWrapping() {
+        var map = Map.of(
+                "A", List.of("B", "C", "D"),
+                "B", List.of("D"),
+                "C", List.of("D", "A")
+        );
+
+        Graph<String> graph = Graph.of(map);
+
+        assertEquals(List.of("B", "C", "D"), graph.neighbors("A").toList());
+        assertEquals(List.of("D"), graph.neighbors("B").toList());
+        assertEquals(List.of("D", "A"), graph.neighbors("C").toList());
+        assertEquals(List.of(), graph.neighbors("D").toList());
     }
 
     @Test

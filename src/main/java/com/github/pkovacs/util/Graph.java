@@ -50,7 +50,7 @@ public interface Graph<T> {
      * Wraps the given map as a graph. Changes to the map will be reflected in the returned graph.
      */
     static <T> Graph<T> of(Map<? super T, ? extends Collection<T>> map) {
-        return u -> map.get(u).stream();
+        return u -> streamOf(map.get(u));
     }
 
     /**
@@ -72,6 +72,10 @@ public interface Graph<T> {
      */
     default WeightedGraph<T> weighted(ToLongBiFunction<? super T, ? super T> weight) {
         return WeightedGraph.of(this, weight);
+    }
+
+    private static <T> Stream<T> streamOf(Collection<T> collection) {
+        return collection == null ? Stream.empty() : collection.stream();
     }
 
 }

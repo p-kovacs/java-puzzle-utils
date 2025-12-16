@@ -66,7 +66,7 @@ public interface WeightedGraph<T> {
      * Wraps the given map as a weighted graph. Changes to the map will be reflected in the returned weighted graph.
      */
     static <T> WeightedGraph<T> of(Map<? super T, ? extends Collection<Edge<T>>> map) {
-        return u -> map.get(u).stream();
+        return u -> streamOf(map.get(u));
     }
 
     /**
@@ -75,7 +75,7 @@ public interface WeightedGraph<T> {
      */
     static <T> WeightedGraph<T> of(Map<? super T, ? extends Collection<T>> map,
             ToLongBiFunction<? super T, ? super T> weight) {
-        return u -> map.get(u).stream().map(v -> new Edge<>(v, weight.applyAsLong(u, v)));
+        return u -> streamOf(map.get(u)).map(v -> new Edge<>(v, weight.applyAsLong(u, v)));
     }
 
     /**
@@ -90,6 +90,10 @@ public interface WeightedGraph<T> {
      */
     default WeightedGraph<T> filterEdges(BiPredicate<? super T, ? super T> edgeFilter) {
         return u -> edges(u).filter(edge -> edgeFilter.test(u, edge.end()));
+    }
+
+    private static <T> Stream<T> streamOf(Collection<T> collection) {
+        return collection == null ? Stream.empty() : collection.stream();
     }
 
 }

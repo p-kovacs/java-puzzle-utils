@@ -3,6 +3,7 @@ package com.github.pkovacs.util;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
@@ -55,6 +56,34 @@ class WeightedGraphTest {
         assertEquals(11, subgraph4.edges(0).count());
         assertEquals(11, subgraph4.edges(4).count());
         assertEquals(11, subgraph4.edges(23).count());
+    }
+
+    @Test
+    void testMapWrapping() {
+        var weightedMap = Map.of(
+                "A", List.of(new Edge<>("B", 5), new Edge<>("C", 5)),
+                "B", List.of(new Edge<>("C", 5))
+        );
+        var map = Map.of(
+                "A", List.of("B", "C"),
+                "B", List.of("C")
+        );
+
+        WeightedGraph<String> g1 = WeightedGraph.of(weightedMap);
+        WeightedGraph<String> g2 = WeightedGraph.of(map, (a, b) -> 5);
+        WeightedGraph<String> g3 = Graph.of(map).weighted((a, b) -> 5);
+
+        assertEquals(weightedMap.get("A"), g1.edges("A").toList());
+        assertEquals(weightedMap.get("B"), g1.edges("B").toList());
+        assertEquals(List.of(), g1.edges("C").toList());
+
+        assertEquals(weightedMap.get("A"), g2.edges("A").toList());
+        assertEquals(weightedMap.get("B"), g2.edges("B").toList());
+        assertEquals(List.of(), g2.edges("C").toList());
+
+        assertEquals(weightedMap.get("A"), g3.edges("A").toList());
+        assertEquals(weightedMap.get("B"), g3.edges("B").toList());
+        assertEquals(List.of(), g3.edges("C").toList());
     }
 
     @Test

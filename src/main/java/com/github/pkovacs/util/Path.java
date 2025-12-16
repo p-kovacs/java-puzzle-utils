@@ -3,6 +3,7 @@ package com.github.pkovacs.util;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Represents the result of path search algorithms in a directed or undirected graph.
@@ -54,6 +55,29 @@ public final class Path<T> {
             nodes = Collections.unmodifiableList(list.reversed());
         }
         return nodes;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Path<?> path = (Path<?>) obj;
+        return dist == path.dist && Objects.equals(end, path.end) && Objects.equals(nodes(), path.nodes());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(end, dist, nodes());
+    }
+
+    @Override
+    public String toString() {
+        return "Path to " + end + ", dist=" + dist + ", nodes=" + nodes();
     }
 
 }

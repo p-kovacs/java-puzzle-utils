@@ -31,6 +31,7 @@ class BfsTest {
 
         assertEquals(0, Bfs.dist(u -> graph.get(u).stream(), "A", "A"::equals));
         assertEquals(1, Bfs.dist(u -> graph.get(u).stream(), "A", "B"::equals));
+        assertEquals(1, Bfs.dist(u -> graph.get(u).stream(), "A", "C"::equals));
         assertEquals(3, Bfs.dist(u -> graph.get(u).stream(), "A", "F"::equals));
         assertEquals(2, Bfs.dist(u -> graph.get(u).stream(), "A", "G"::equals));
 
@@ -40,7 +41,12 @@ class BfsTest {
         assertEquals(0, paths.get("A").dist());
         assertEquals(1, paths.get("B").dist());
         assertEquals(1, paths.get("C").dist());
+        assertEquals(3, paths.get("F").dist());
         assertEquals(2, paths.get("G").dist());
+
+        for (var u : paths.keySet()) {
+            assertEquals(u, paths.get(u).end());
+        }
 
         var result1 = Bfs.findPath(u -> graph.get(u).stream(), "A", "G"::equals);
 

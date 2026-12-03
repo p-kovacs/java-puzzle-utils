@@ -217,6 +217,16 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
+     * Returns an ordered stream of cells that constitutes a "ray" moving away from the given cell in the given
+     * direction within this table. The first element of the stream (if any) is the corresponding neighbor of
+     * this cell, the next element (if any) is the subsequent cell in the same direction, and so on while the cells
+     * are contained in the table.
+     */
+    public final Stream<Pos> ray(Pos pos, Dir8 dir) {
+        return ray(pos, pos.neighbor8(dir));
+    }
+
+    /**
      * Returns an ordered stream of cells that constitutes a "ray" moving away from the given cell in the
      * direction specified by the given other cell within this table. The first element of the stream (if any)
      * is the given other cell (the second parameter), the next element (if any) is the subsequent cell in

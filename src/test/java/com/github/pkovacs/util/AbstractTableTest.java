@@ -115,6 +115,15 @@ abstract class AbstractTableTest<T> {
         assertEquals(List.of(), table.ray(p, Dir.E).toList());
         assertEquals(List.of(p(2, 2), p(1, 2), p(0, 2)), table.ray(p, Dir.W).toList());
 
+        assertEquals(List.of(p(3, 1), p(3, 0)), table.ray(p, Dir8.N).toList());
+        assertEquals(List.of(p(3, 3), p(3, 4)), table.ray(p, Dir8.S).toList());
+        assertEquals(List.of(), table.ray(p, Dir8.E).toList());
+        assertEquals(List.of(p(2, 2), p(1, 2), p(0, 2)), table.ray(p, Dir8.W).toList());
+        assertEquals(List.of(), table.ray(p, Dir8.NE).toList());
+        assertEquals(List.of(), table.ray(p, Dir8.SE).toList());
+        assertEquals(List.of(p(2, 1), p(1, 0)), table.ray(p, Dir8.NW).toList());
+        assertEquals(List.of(p(2, 3), p(1, 4)), table.ray(p, Dir8.SW).toList());
+
         assertEquals(List.of(p(2, 1), p(1, 0)), table.ray(p, p(2, 1)).toList());
         assertEquals(List.of(), table.ray(p, p(4, 3)).toList());
         assertEquals(List.of(p(2, 3), p(1, 4)), table.ray(p, p(2, 3)).toList());

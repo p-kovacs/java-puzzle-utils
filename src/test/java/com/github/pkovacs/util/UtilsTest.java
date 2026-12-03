@@ -536,11 +536,14 @@ class UtilsTest extends Utils {
         assertTrue(isValidIndex(2, new int[] { 1, 2, 3 }));
         assertFalse(isValidIndex(3, new int[] { 1, 2, 3 }));
         assertTrue(isValidIndex(0, List.of(1, 2, 3)));
+        assertFalse(isValidIndex(0, List.of()));
         assertTrue(isValidIndex(2, new int[] { 1, 2, 3 }));
         assertFalse(isValidIndex(3, new int[] { 1, 2, 3 }));
 
         assertTrue(isInRange('k', 'a', 'z'));
         assertTrue(isInRange('a', 'a', 'z'));
+        assertTrue(isInRange('a', 'a', 'a'));
+        assertFalse(isInRange('a', 'b', 'a'));
         assertTrue(isInRange('z', 'a', 'z'));
         assertFalse(isInRange('A', 'a', 'z'));
         assertTrue(isInRange(5, 3, 8));

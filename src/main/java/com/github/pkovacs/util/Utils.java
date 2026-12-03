@@ -1065,17 +1065,25 @@ public class Utils {
 
     /**
      * Wraps the given {@code index} to the closed range {@code [0..(size - 1)]}.
+     *
+     * @throws IllegalArgumentException if the given size is zero or negative
      */
     public static int wrapIndex(long index, int size) {
-        checkRange(0, size - 1);
+        if (size <= 0) {
+            throw new IllegalArgumentException("Empty index range");
+        }
         return Math.floorMod(index, size);
     }
 
     /**
      * Wraps the given {@code index} to the closed range {@code [0..(size - 1)]}.
+     *
+     * @throws IllegalArgumentException if the given size is zero or negative
      */
     public static long wrapIndex(long index, long size) {
-        checkRange(0L, size - 1);
+        if (size <= 0) {
+            throw new IllegalArgumentException("Empty index range");
+        }
         return Math.floorMod(index, size);
     }
 
@@ -1083,7 +1091,6 @@ public class Utils {
      * Checks if the given {@code index} is within the closed range {@code [0..(size - 1)]}.
      */
     public static boolean isValidIndex(long index, long size) {
-        checkRange(0L, size - 1);
         return index >= 0 && index < size;
     }
 
@@ -1140,15 +1147,7 @@ public class Utils {
      * Returns true if the given {@code value} is within the closed range {@code [min..max]}.
      */
     public static <T extends Comparable<T>> boolean isInRange(T value, T min, T max) {
-        checkRange(min, max);
         return value.compareTo(min) >= 0 && value.compareTo(max) <= 0;
-    }
-
-    private static <T extends Comparable<T>> void checkRange(T min, T max) {
-        if (min.compareTo(max) > 0) {
-            throw new IllegalArgumentException(
-                    String.format("Minimum value %s is greater than maximum value %s.", min, max));
-        }
     }
 
 }

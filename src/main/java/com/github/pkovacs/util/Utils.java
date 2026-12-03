@@ -886,6 +886,8 @@ public class Utils {
 
     /**
      * Returns the first argument raised to the power of the second argument.
+     * <p>
+     * <b>Warning:</b> this method does not check if the result overflows a {@code long}.
      *
      * @throws IllegalArgumentException if the exponent (the second argument) is negative
      */
@@ -957,7 +959,7 @@ public class Utils {
      * @throws IllegalArgumentException if any of the given values is negative
      */
     public static long gcd(LongStream values) {
-        return values.reduce(0L, (a, b) -> gcd(a, b));
+        return values.reduce(0L, Utils::gcd);
     }
 
     /**
@@ -975,56 +977,57 @@ public class Utils {
     }
 
     /**
-     * Returns the <i>least common multiple</i> (LCM) of the given two non-negative {@code long} values.
+     * Returns the <i>least common multiple</i> (LCM) of the given two positive {@code long} values.
      */
     public static long lcm(long a, long b) {
-        if (a < 0 || b < 0) {
-            throw new IllegalArgumentException("Negative numbers are not supported.");
+        if (a <= 0 || b <= 0) {
+            throw new IllegalArgumentException("Negative or zero numbers are not supported.");
         }
 
         return a / gcd(a, b) * b; // note: unusual order of operations to avoid overflow
     }
 
     /**
-     * Returns the <i>least common multiple</i> (LCM) of the given non-negative {@code int} values.
+     * Returns the <i>least common multiple</i> (LCM) of the given positive {@code int} values.
      *
-     * @throws IllegalArgumentException if any of the given values is negative
+     * @throws IllegalArgumentException if any of the given values is negative or zero
      */
     public static long lcm(int... values) {
         return lcm(IntStream.of(values));
     }
 
     /**
-     * Returns the <i>least common multiple</i> (LCM) of the given non-negative {@code int} values.
+     * Returns the <i>least common multiple</i> (LCM) of the given positive {@code int} values.
      *
-     * @throws IllegalArgumentException if any of the given values is negative
+     * @throws IllegalArgumentException if any of the given values is negative or zero
      */
     public static long lcm(IntStream values) {
         return lcm(values.mapToLong(i -> i));
     }
 
     /**
-     * Returns the <i>least common multiple</i> (LCM) of the given non-negative {@code long} values.
+     * Returns the <i>least common multiple</i> (LCM) of the given positive {@code long} values.
      *
-     * @throws IllegalArgumentException if any of the given values is negative
+     * @throws IllegalArgumentException if any of the given values is negative or zero
      */
     public static long lcm(long... values) {
         return lcm(LongStream.of(values));
     }
 
     /**
-     * Returns the <i>least common multiple</i> (LCM) of the given non-negative {@code long} values.
+     * Returns the <i>least common multiple</i> (LCM) of the given positive {@code long} values.
      *
-     * @throws IllegalArgumentException if any of the given values is negative
+     * @throws IllegalArgumentException if any of the given values is negative or zero
      */
     public static long lcm(LongStream values) {
-        return values.reduce(1L, (a, b) -> lcm(a, b));
+        return values.reduce(1L, Utils::lcm);
     }
 
     /**
-     * Returns the <i>least common multiple</i> (LCM) of the given non-negative integers.
+     * Returns the <i>least common multiple</i> (LCM) of the given positive integers.
      *
-     * @throws IllegalArgumentException if any of the given values is negative or not of type {@code Integer}
+     * @throws IllegalArgumentException if any of the given values is negative or zero or not of type
+     *         {@code Integer}
      *         or {@code Long}
      */
     public static long lcm(Collection<? extends Number> values) {

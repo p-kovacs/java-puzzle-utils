@@ -561,7 +561,7 @@ class UtilsTest extends Utils {
         assertEquals(6, gcd(36, 210));
         assertEquals(11, gcd(11, 0));
         assertEquals(11, gcd(0, 11));
-        assertEquals(11, gcd(0, 11));
+        assertEquals(0, gcd(0, 0));
         assertEquals(1, gcd(1234L, 1111111111111111111L));
         assertEquals(3739,
                 gcd(3739L * 3779L * 3889L * 4093L, 3739L * 3767L * 3821L * 4057L));
@@ -582,6 +582,9 @@ class UtilsTest extends Utils {
         assertEquals(1234, gcd(List.of(1234)));
         assertEquals(0, gcd());
         assertEquals(0, gcd(List.of()));
+
+        assertThrows(IllegalArgumentException.class, () -> gcd(-1, 1));
+        assertThrows(IllegalArgumentException.class, () -> gcd(1, -1));
     }
 
     @Test
@@ -609,6 +612,12 @@ class UtilsTest extends Utils {
         assertEquals(1234, lcm(List.of(1234)));
         assertEquals(1, lcm());
         assertEquals(1, lcm(List.of()));
+
+        assertThrows(IllegalArgumentException.class, () -> lcm(0, 0));
+        assertThrows(IllegalArgumentException.class, () -> lcm(0, 1));
+        assertThrows(IllegalArgumentException.class, () -> lcm(1, 0));
+        assertThrows(IllegalArgumentException.class, () -> lcm(-1, 1));
+        assertThrows(IllegalArgumentException.class, () -> lcm(1, -1));
     }
 
 }

@@ -4,7 +4,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
 import java.util.function.BiFunction;
-import java.util.function.Function;
+import java.util.function.ToIntBiFunction;
+import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -73,19 +74,19 @@ public final class IntTable extends AbstractTable<Integer> {
      * Creates a new table with the given width and height, and calculates initial values by applying the given
      * function to each cell.
      */
-    public IntTable(int width, int height, Function<Pos, Integer> function) {
-        this(width, height, (x, y) -> function.apply(new Pos(x, y)));
+    public IntTable(int width, int height, ToIntFunction<Pos> function) {
+        this(width, height, (x, y) -> function.applyAsInt(new Pos(x, y)));
     }
 
     /**
      * Private constructor used for transformations like rotation and mirroring.
      */
-    private IntTable(int width, int height, BiFunction<Integer, Integer, Integer> function) {
+    private IntTable(int width, int height, ToIntBiFunction<Integer, Integer> function) {
         data = new int[height][width];
         for (int y = 0; y < height; y++) {
             var row = data[y];
             for (int x = 0; x < width; x++) {
-                row[x] = function.apply(x, y);
+                row[x] = function.applyAsInt(x, y);
             }
         }
     }
@@ -118,13 +119,13 @@ public final class IntTable extends AbstractTable<Integer> {
         return wrap(map.keySet(), map::get, fillValue);
     }
 
-    private static IntTable wrap(Collection<Pos> positions, Function<Pos, Integer> function, int fillValue) {
+    private static IntTable wrap(Collection<Pos> positions, ToIntFunction<Pos> function, int fillValue) {
         var box = Box.bound(positions);
         long minX = box.x().min;
         long minY = box.y().min;
 
         var table = new IntTable((int) box.x().size(), (int) box.y().size(), fillValue);
-        positions.forEach(p -> table.set(p.x - minX, p.y - minY, function.apply(p)));
+        positions.forEach(p -> table.set(p.x - minX, p.y - minY, function.applyAsInt(p)));
         return table;
     }
 
@@ -150,7 +151,7 @@ public final class IntTable extends AbstractTable<Integer> {
 
     @Override
     IntTable newInstance(int width, int height, BiFunction<Integer, Integer, Integer> function) {
-        return new IntTable(width, height, function);
+        return new IntTable(width, height, function::apply);
     }
 
     /**

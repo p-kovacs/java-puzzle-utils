@@ -3,7 +3,7 @@ package com.github.pkovacs.util;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.Function;
+import java.util.function.IntToLongFunction;
 import java.util.stream.Stream;
 
 import static java.util.stream.Collectors.joining;
@@ -187,10 +187,10 @@ public final class VectorD implements Comparable<VectorD> {
         return a.coords.length;
     }
 
-    private static VectorD newInstance(int dim, Function<Integer, Long> function) {
+    private static VectorD newInstance(int dim, IntToLongFunction function) {
         long[] newCoords = new long[dim];
         for (int i = 0; i < newCoords.length; i++) {
-            newCoords[i] = function.apply(i);
+            newCoords[i] = function.applyAsLong(i);
         }
         return new VectorD(newCoords);
     }

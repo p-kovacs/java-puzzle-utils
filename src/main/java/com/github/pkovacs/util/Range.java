@@ -162,13 +162,6 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Returns true if this range contains the given {@code int} value.
-     */
-    public boolean contains(int i) {
-        return i >= min && i <= max;
-    }
-
-    /**
      * Returns true if this range contains the given {@code long} value.
      */
     public boolean contains(long i) {

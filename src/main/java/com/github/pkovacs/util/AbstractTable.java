@@ -124,14 +124,14 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     /**
      * Returns a lexicographically ordered stream of the cells in the first column of this table.
      */
-    public Stream<Pos> firstCol() {
+    public final Stream<Pos> firstCol() {
         return col(0);
     }
 
     /**
      * Returns a lexicographically ordered stream of the cells in the last column of this table.
      */
-    public Stream<Pos> lastCol() {
+    public final Stream<Pos> lastCol() {
         return col(width() - 1);
     }
 
@@ -145,14 +145,14 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     /**
      * Returns a lexicographically ordered stream of the cells in the first row of this table.
      */
-    public Stream<Pos> firstRow() {
+    public final Stream<Pos> firstRow() {
         return row(0);
     }
 
     /**
      * Returns a lexicographically ordered stream of the cells in the last row of this table.
      */
-    public Stream<Pos> lastRow() {
+    public final Stream<Pos> lastRow() {
         return row(height() - 1);
     }
 
@@ -161,7 +161,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * as well as the first and lost columns are included, but no cells are repeated. The encounter order of this
      * stream is not specified.
      */
-    public Stream<Pos> border() {
+    public final Stream<Pos> border() {
         if (width() <= 2 || height() <= 2) {
             return cells();
         }
@@ -244,7 +244,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * Returns the {@linkplain #neighbors(Pos) neighbor} graph of the cells in this table.
      */
     public final Graph<Pos> graph() {
-        return Graph.of(this::neighbors);
+        return this::neighbors;
     }
 
     /**
@@ -259,7 +259,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
      * Returns the {@linkplain #neighbors8(Pos) "extended" neighbor} graph of the cells in this table.
      */
     public final Graph<Pos> graph8() {
-        return Graph.of(this::neighbors8);
+        return this::neighbors8;
     }
 
     /**

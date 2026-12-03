@@ -87,7 +87,7 @@ public final class CharTable extends AbstractTable<Character> {
     /**
      * Private constructor used for transformations like rotation and mirroring.
      */
-    public CharTable(int width, int height, BiFunction<Integer, Integer, Character> function) {
+    private CharTable(int width, int height, BiFunction<Integer, Integer, Character> function) {
         data = new char[height][width];
         for (int y = 0; y < height; y++) {
             var row = data[y];

@@ -198,6 +198,20 @@ public final class IntTable extends AbstractTable<Integer> {
     }
 
     /**
+     * Decrements the value associated with the specified cell and returns the new value.
+     */
+    public long dec(Pos pos) {
+        return --data[(int) pos.y][(int) pos.x];
+    }
+
+    /**
+     * Adds {@code delta} to the value associated with the specified cell and returns the new value.
+     */
+    public long add(Pos pos, int delta) {
+        return (data[(int) pos.y][(int) pos.x] += delta);
+    }
+
+    /**
      * Sets all values in this table to the given value.
      */
     public void fill(int value) {

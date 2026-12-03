@@ -81,13 +81,15 @@ class IntTableTest extends AbstractTableTest<Integer> {
         table.update(0, 0, v -> v + 6);
         assertEquals(49, table.inc(p(0, 0)));
         assertEquals(50, table.inc(table.topLeft()));
+        assertEquals(49, table.dec(table.topLeft()));
+        assertEquals(42, table.add(Pos.ORIGIN, -7));
         assertEquals(-10, table.update(p(2, 2), v -> v * 10));
 
-        assertContentEquals(new int[][] { { 50, 2, 4, 6 }, { 200, 202, 204, 206 }, { 400, 402, -10, 406 } }, table);
+        assertContentEquals(new int[][] { { 42, 2, 4, 6 }, { 200, 202, 204, 206 }, { 400, 402, -10, 406 } }, table);
 
         table.cells().forEach(p -> table.update(p, v -> v / 2));
 
-        assertContentEquals(new int[][] { { 25, 1, 2, 3 }, { 100, 101, 102, 103 }, { 200, 201, -5, 203 } }, table);
+        assertContentEquals(new int[][] { { 21, 1, 2, 3 }, { 100, 101, 102, 103 }, { 200, 201, -5, 203 } }, table);
         assertEquals(1, table.count(101));
         assertEquals(0, table.count(42));
 

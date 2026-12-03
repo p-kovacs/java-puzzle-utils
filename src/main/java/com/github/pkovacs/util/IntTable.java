@@ -306,7 +306,7 @@ public final class IntTable extends AbstractTable<Integer> {
 
     @Override
     public String toString() {
-        int digits = Math.max(String.valueOf(min()).length(), String.valueOf(max()).length());
+        int digits = isEmpty() ? 1 : Math.max(String.valueOf(min()).length(), String.valueOf(max()).length());
         var format = "%" + digits + "d";
 
         return Arrays.stream(data)

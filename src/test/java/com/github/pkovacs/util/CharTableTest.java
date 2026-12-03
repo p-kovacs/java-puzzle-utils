@@ -130,6 +130,8 @@ class CharTableTest extends AbstractTableTest<Character> {
         assertEquals(List.of(), table2.cells().toList());
         assertEquals(List.of(), table1.values().toList());
         assertEquals(List.of(), table2.values().toList());
+        assertEquals("\n".repeat(table1.height()), table1.toString());
+        assertEquals("\n", table2.toString());
         assertThrows(IndexOutOfBoundsException.class, () -> table1.get(0, 0));
         assertThrows(IndexOutOfBoundsException.class, () -> table2.get(0, 0));
     }

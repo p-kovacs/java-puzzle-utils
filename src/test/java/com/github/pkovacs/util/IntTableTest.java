@@ -169,6 +169,8 @@ class IntTableTest extends AbstractTableTest<Integer> {
         assertEquals(List.of(), table2.cells().toList());
         assertEquals(List.of(), table1.values().boxed().toList());
         assertEquals(List.of(), table2.values().boxed().toList());
+        assertEquals("\n".repeat(table1.height()), table1.toString());
+        assertEquals("\n", table2.toString());
         assertThrows(IndexOutOfBoundsException.class, () -> table1.get(0, 0));
         assertThrows(IndexOutOfBoundsException.class, () -> table2.get(0, 0));
     }

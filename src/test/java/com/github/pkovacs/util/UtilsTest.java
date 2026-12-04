@@ -555,6 +555,20 @@ class UtilsTest extends Utils {
     }
 
     @Test
+    void testIndicesMethods() {
+        assertArrayEquals(new int[0], indices(new long[0]).toArray());
+        assertArrayEquals(new int[0], indices(List.of()).toArray());
+        assertArrayEquals(new int[0], indices("".toCharArray()).toArray());
+        assertArrayEquals(new int[0], indices("").toArray());
+
+        assertArrayEquals(new int[] { 0, 1, 2 }, indices(new long[] { 10, 20, 30 }).toArray());
+        assertArrayEquals(new int[] { 0, 1, 2 }, indices(List.of(10, 20, 30)).toArray());
+        assertArrayEquals(new int[] { 0, 1 }, indices("OK".toCharArray()).toArray());
+        assertArrayEquals(new int[] { 0, 1 }, indices("OK").toArray());
+        assertArrayEquals(new int[] { 0, 1 }, indices(new String[] { "a", "b" }).toArray());
+    }
+
+    @Test
     void testGcd() {
         assertEquals(1, gcd(3, 5));
         assertEquals(6, gcd(210, 36));

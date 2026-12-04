@@ -1153,4 +1153,74 @@ public class Utils {
         return value.compareTo(min) >= 0 && value.compareTo(max) <= 0;
     }
 
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static IntStream indices(byte[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static IntStream indices(int[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static IntStream indices(long[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static IntStream indices(double[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static IntStream indices(char[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static IntStream indices(boolean[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given array as an {@link IntStream}.
+     */
+    public static <T> IntStream indices(T[] array) {
+        return IntStream.range(0, array.length);
+    }
+
+    /**
+     * Returns the indices of the given list as an {@link IntStream}.
+     */
+    public static <T> IntStream indices(List<T> list) {
+        return IntStream.range(0, list.size());
+    }
+
+    /**
+     * Returns the character indices in the given string as an {@link IntStream}.
+     */
+    public static IntStream indices(String str) {
+        return IntStream.range(0, str.length());
+    }
+
+    /**
+     * Returns the indices for the given size as an {@link IntStream}.
+     */
+    public static <T> IntStream indices(int size) {
+        return IntStream.range(0, size);
+    }
+
 }

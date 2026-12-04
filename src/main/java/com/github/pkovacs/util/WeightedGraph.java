@@ -36,7 +36,7 @@ public interface WeightedGraph<T> {
     /**
      * Provides the outgoing weighted edges of the given node.
      * <p>
-     * In the case of an undirected graph, the adjacency relation must be symmetric. That is, if node {code v} is
+     * In the case of an undirected graph, the adjacency relation must be symmetric. That is, if node {@code v} is
      * among the neighbors of {@code u} with a certain weight, then {@code u} must be among the neighbors of {@code v}
      * with the same weight.
      * <p>

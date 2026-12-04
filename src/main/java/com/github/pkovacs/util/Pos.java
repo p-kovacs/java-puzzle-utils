@@ -226,7 +226,7 @@ public final class Pos implements Comparable<Pos> {
      * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
      * {@link Dir#mirrorVertically()}.
      *
-     * @throws IllegalArgumentException if this position and the given position are equal or do not lay on a
+     * @throws IllegalArgumentException if this position and the given position are equal or do not lie on a
      *         common horizontal or vertical line.
      */
     public Dir dirTo(Pos other) {
@@ -239,7 +239,7 @@ public final class Pos implements Comparable<Pos> {
             return (delta.x < 0) ? Dir.W : Dir.E;
         } else {
             throw new IllegalArgumentException(
-                    "The positions do not lay on a common horizontal or vertical line.");
+                    "The positions do not lie on a common horizontal or vertical line.");
         }
     }
 
@@ -249,9 +249,9 @@ public final class Pos implements Comparable<Pos> {
      * non-negative coordinates.
      * <p>
      * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
-     * {@link Dir#mirrorVertically()}.
+     * {@link Dir8#mirrorVertically()}.
      *
-     * @throws IllegalArgumentException if this position and the given position are equal or do not lay on a
+     * @throws IllegalArgumentException if this position and the given position are equal or do not lie on a
      *         common horizontal, vertical, or diagonal line.
      */
     public Dir8 dir8To(Pos other) {
@@ -268,7 +268,7 @@ public final class Pos implements Comparable<Pos> {
             return (delta.x < 0) ? Dir8.SW : Dir8.NE;
         } else {
             throw new IllegalArgumentException(
-                    "The positions do not lay on a common horizontal, vertical, or diagonal line.");
+                    "The positions do not lie on a common horizontal, vertical, or diagonal line.");
         }
     }
 
@@ -277,7 +277,7 @@ public final class Pos implements Comparable<Pos> {
      * given other position (horizontally, vertically, or diagonally). The first element of the stream is this
      * position, and the last element is the given other position (provided that they lay on a common line).
      *
-     * @throws IllegalArgumentException if this position and the given position do not lay on a common
+     * @throws IllegalArgumentException if this position and the given position do not lie on a common
      *         horizontal, vertical, or diagonal line.
      */
     public Stream<Pos> lineTo(Pos other) {
@@ -291,7 +291,7 @@ public final class Pos implements Comparable<Pos> {
             return LongStream.rangeClosed(0, dist).mapToObj(i -> new Pos(x + i * dx, y + i * dy));
         } else {
             throw new IllegalArgumentException(
-                    "The positions do not lay on a common horizontal, vertical, or diagonal line.");
+                    "The positions do not lie on a common horizontal, vertical, or diagonal line.");
         }
     }
 
@@ -315,7 +315,7 @@ public final class Pos implements Comparable<Pos> {
      * the same direction (applying the same changes to the x and y coordinates), and so on.
      * <p>
      * If you consider the y-axis to be directed <i>upward</i> (to the north), then you can combine this method with
-     * {@link Dir#mirrorVertically()}.
+     * {@link Dir8#mirrorVertically()}.
      */
     public Stream<Pos> ray(Dir8 dir) {
         return ray(neighbor8(dir));
@@ -468,7 +468,7 @@ public final class Pos implements Comparable<Pos> {
 
     /**
      * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance#Squared_Euclidean_distance">squared
-     * Eucledian distance</a> between this position and the {@link #ORIGIN} {@code (0,0)}.
+     * Euclidean distance</a> between this position and the {@link #ORIGIN} {@code (0,0)}.
      * <p>
      * Warning: this distance metric does not satisfy the triangle inequality.
      */
@@ -478,7 +478,7 @@ public final class Pos implements Comparable<Pos> {
 
     /**
      * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance#Squared_Euclidean_distance">squared
-     * Eucledian distance</a> between this position and the given other position.
+     * Euclidean distance</a> between this position and the given other position.
      * <p>
      * Warning: this distance metric does not satisfy the triangle inequality.
      */
@@ -487,7 +487,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Eucledian distance</a>
+     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Euclidean distance</a>
      * (aka. L2 distance) between this position and the {@link #ORIGIN} {@code (0,0)}.
      */
     public double dist2() {
@@ -495,7 +495,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Eucledian distance</a>
+     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Euclidean distance</a>
      * (aka. L2 distance) between this position and the given other position.
      */
     public double dist2(Pos other) {

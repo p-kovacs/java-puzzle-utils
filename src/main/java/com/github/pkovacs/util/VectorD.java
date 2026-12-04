@@ -233,7 +233,7 @@ public final class VectorD implements Comparable<VectorD> {
 
     /**
      * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance#Squared_Euclidean_distance">squared
-     * Eucledian distance</a> between this vector and the {@link #origin(int) origin}.
+     * Euclidean distance</a> between this vector and the {@link #origin(int) origin}.
      * <p>
      * Warning: this distance metric does not satisfy the triangle inequality.
      */
@@ -243,7 +243,7 @@ public final class VectorD implements Comparable<VectorD> {
 
     /**
      * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance#Squared_Euclidean_distance">squared
-     * Eucledian distance</a> between this vector and the given other vector.
+     * Euclidean distance</a> between this vector and the given other vector.
      * <p>
      * Warning: this distance metric does not satisfy the triangle inequality.
      *
@@ -254,7 +254,7 @@ public final class VectorD implements Comparable<VectorD> {
     }
 
     /**
-     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Eucledian distance</a>
+     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Euclidean distance</a>
      * (aka. L2 distance) between this vector and the {@link #origin(int) origin}.
      */
     public double dist2() {
@@ -262,7 +262,7 @@ public final class VectorD implements Comparable<VectorD> {
     }
 
     /**
-     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Eucledian distance</a>
+     * Returns the <a href="https://en.wikipedia.org/wiki/Euclidean_distance">Euclidean distance</a>
      * (aka. L2 distance) between this vector and the given other vector.
      *
      * @throws IllegalArgumentException if the vectors have different dimensions

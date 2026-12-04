@@ -29,7 +29,7 @@ public interface Graph<T> {
     /**
      * Provides the neighbors (adjacent nodes) of the given node. That is, the end nodes of its outgoing edges.
      * <p>
-     * In the case of an undirected graph, the adjacency relation must be symmetric. That is, if node {code v} is
+     * In the case of an undirected graph, the adjacency relation must be symmetric. That is, if node {@code v} is
      * among the neighbors of {@code u}, then {@code u} must be among the neighbors of {@code v}.
      * <p>
      * This is the only one abstract method, it represents the function contract of this interface.

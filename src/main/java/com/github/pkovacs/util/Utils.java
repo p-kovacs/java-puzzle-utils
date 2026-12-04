@@ -560,7 +560,7 @@ public class Utils {
 
     /**
      * Returns an ordered stream of all {@linkplain List#subList(int, int) sublists} of the given size constructed
-     * from the given list. As if the list was looking at through a sliding window of a certain size.
+     * from the given list. As if the list were viewed through a sliding window of a certain size.
      * <p>
      * Example: {@code windowed(List.of(1, 2, 3, 4, 5), 3)} is {@code [[1, 2, 3], [2, 3, 4], [3, 4, 5]]}.
      *

@@ -157,8 +157,8 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns an ordered stream of the cells around the border of this table. That is, the first and lost rows,
-     * as well as the first and lost columns are included, but no cells are repeated. The encounter order of this
+     * Returns an ordered stream of the cells around the border of this table. That is, the first and last rows,
+     * as well as the first and last columns are included, but no cells are repeated. The encounter order of this
      * stream is not specified.
      */
     public final Stream<Pos> border() {

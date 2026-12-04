@@ -6,9 +6,9 @@ import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
 /**
- * An immutable box (hyperrectangle or right prism) of {@link Vector} objects in 3D coordinate space. It is
- * represented as three {@link Range}s for x, y, and z coordinates, respectively. Provides various useful methods
- * and supports ordering (first by {@link #x()}, then by {@link #y()}, finally by {@link #z()}).
+ * An immutable box (rectangular cuboid) of {@link Vector} objects in 3D coordinate space. It is represented as
+ * three {@link Range}s for x, y, and z coordinates, respectively. Provides various useful methods and supports
+ * ordering (first by {@link #x()}, then by {@link #y()}, finally by {@link #z()}).
  * <p>
  * This class is the 3D counterpart of {@link Box}.
  *
@@ -19,7 +19,7 @@ import java.util.stream.Stream;
 public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorBox> {
 
     /**
-     * Constructs a new vector box with the given coordinate ranges {@code x}, {@code y}, and {@code z}. It contains
+     * Creates a new vector box with the given coordinate ranges {@code x}, {@code y}, and {@code z}. It contains
      * each vector {@code v} for which {@code x.contains(v.x)}, {@code y.contains(v.y)}, and {@code z.contains(v.z)}
      * all hold.
      */
@@ -27,7 +27,7 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
     }
 
     /**
-     * Constructs a new vector box between the given two vectors {@code min} and {@code max}. It contains each
+     * Creates a new vector box between the given two vectors {@code min} and {@code max}. It contains each
      * vector {@code v} for which {@code min.x <= v.x <= max.x}, {@code min.y <= v.y <= max.y}, and
      * {@code min.z <= v.z <= max.z} all hold.
      */
@@ -36,7 +36,7 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
     }
 
     /**
-     * Constructs the axis-aligned <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box">minimum bounding box</a>
+     * Returns the axis-aligned <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box">minimum bounding box</a>
      * of the given vectors.
      *
      * @throws java.util.NoSuchElementException if the collection is empty
@@ -149,21 +149,21 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
     }
 
     /**
-     * Returns a new vector box by shifting this one with the given vector.
+     * Creates a new vector box by shifting this one by the given vector.
      */
     public VectorBox shift(Vector delta) {
         return shift(delta.x, delta.y, delta.z);
     }
 
     /**
-     * Returns a new vector box by shifting this one with the given delta values along the corresponding axes.
+     * Creates a new vector box by shifting this one by the given delta values along the corresponding axes.
      */
     public VectorBox shift(long dx, long dy, long dz) {
         return new VectorBox(x.shift(dx), y.shift(dy), z.shift(dz));
     }
 
     /**
-     * Returns a new vector box by extending this one with the given amount uniformly in all directions.
+     * Creates a new vector box by extending this one by the given amount uniformly in all directions.
      * Negative parameter value means shrinking.
      */
     public VectorBox extend(long delta) {
@@ -171,7 +171,7 @@ public record VectorBox(Range x, Range y, Range z) implements Comparable<VectorB
     }
 
     /**
-     * Returns a new vector box by extending this one with the given amount along the corresponding axes
+     * Creates a new vector box by extending this one by the given amount along the corresponding axes
      * (in both directions). Negative parameter value means shrinking.
      */
     public VectorBox extend(long dx, long dy, long dz) {

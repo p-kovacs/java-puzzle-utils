@@ -32,7 +32,7 @@ public final class Range implements Comparable<Range> {
     public final long max;
 
     /**
-     * Constructs a new closed range {@code [min..max]}.
+     * Creates a new closed range {@code [min..max]}.
      */
     public Range(long min, long max) {
         this.min = min;
@@ -40,14 +40,14 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Returns a new closed range {@code [min..max]}.
+     * Creates a new closed range {@code [min..max]}.
      */
     public static Range closed(long min, long max) {
         return new Range(min, max);
     }
 
     /**
-     * Returns a new range that contains all values greater than or equal to the given lower bound and strictly
+     * Creates a new range that contains all values greater than or equal to the given lower bound and strictly
      * less than the given upper bound. That is, it returns the closed range {@code [lower..upper - 1]}.
      */
     public static Range closedOpen(long lower, long upper) {
@@ -90,7 +90,7 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Constructs the bounding range of the given {@code int} values.
+     * Returns the bounding range of the given {@code int} values.
      *
      * @throws java.util.NoSuchElementException if the array is empty
      */
@@ -99,7 +99,7 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Constructs the bounding range of the given {@code int} values.
+     * Returns the bounding range of the given {@code int} values.
      *
      * @throws java.util.NoSuchElementException if the stream is empty
      */
@@ -108,7 +108,7 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Constructs the bounding range of the given {@code long} values.
+     * Returns the bounding range of the given {@code long} values.
      *
      * @throws java.util.NoSuchElementException if the array is empty
      */
@@ -117,7 +117,7 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Constructs the bounding range of the given {@code long} values.
+     * Returns the bounding range of the given {@code long} values.
      *
      * @throws java.util.NoSuchElementException if the stream is empty
      */
@@ -126,7 +126,7 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Constructs the bounding range of the given integers.
+     * Returns the bounding range of the given integers.
      *
      * @throws IllegalArgumentException if any of the given numbers is not of type {@code Integer} or
      *         {@code Long}
@@ -247,9 +247,9 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Returns a new range by shifting this range with the given signed delta value.
+     * Creates a new range by shifting this range by the given signed delta value.
      * <p>
-     * For example, shifting {@code [5..9]} with 2 results in {@code [7..11]}, while shifting with -3 results in
+     * For example, shifting {@code [5..9]} by 2 results in {@code [7..11]}, while shifting by -3 results in
      * {@code [2..6]}.
      */
     public Range shift(long delta) {
@@ -257,10 +257,10 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
-     * Returns a new range by extending this range with the given amount in both directions. Negative parameter
-     * value means shrinking.
+     * Creates a new range by extending this range by the given amount in both directions. Negative parameter value
+     * means shrinking.
      * <p>
-     * For example, extending {@code [5..9]} with 2 results in {@code [3..11]}, while extending with -1 results in
+     * For example, extending {@code [5..9]} by 2 results in {@code [3..11]}, while extending by -1 results in
      * {@code [6..8]}.
      */
     public Range extend(long delta) {

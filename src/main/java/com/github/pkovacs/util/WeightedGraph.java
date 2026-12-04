@@ -40,7 +40,7 @@ public interface WeightedGraph<T> {
      * among the neighbors of {@code u} with a certain weight, then {@code u} must be among the neighbors of {@code v}
      * with the same weight.
      * <p>
-     * This is the only one abstract method, it represents the function contract of this interface.
+     * This is the only abstract method in this functional interface.
      */
     Stream<Edge<T>> edges(T node);
 

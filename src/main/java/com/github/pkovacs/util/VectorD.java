@@ -24,7 +24,7 @@ public final class VectorD implements Comparable<VectorD> {
     /**
      * Creates a D-dimensional vector with the given coordinates.
      *
-     * @throws IllegalArgumentException if less than two coordinates are given
+     * @throws IllegalArgumentException if fewer than two coordinates are given
      */
     public VectorD(long... coords) {
         if (coords.length < 2) {
@@ -36,7 +36,7 @@ public final class VectorD implements Comparable<VectorD> {
     /**
      * Creates a D-dimensional vector with the given coordinates.
      *
-     * @throws IllegalArgumentException if less than two coordinates are given
+     * @throws IllegalArgumentException if fewer than two coordinates are given
      */
     public VectorD(List<Long> coords) {
         if (coords.size() < 2) {
@@ -64,7 +64,7 @@ public final class VectorD implements Comparable<VectorD> {
     /**
      * Returns the k-th coordinate of this vector.
      *
-     * @throws IndexOutOfBoundsException if {@code k >= dim()}
+     * @throws IndexOutOfBoundsException if {@code k >= dim()} or {@code k < 0}
      */
     public long get(int k) {
         return coords[k];
@@ -73,7 +73,7 @@ public final class VectorD implements Comparable<VectorD> {
     /**
      * Creates a new vector by changing the k-th coordinate of this vector.
      *
-     * @throws IndexOutOfBoundsException if {@code k >= dim()}
+     * @throws IndexOutOfBoundsException if {@code k >= dim()} or {@code k < 0}
      */
     public VectorD with(int k, long value) {
         long[] newCoords = coords.clone();

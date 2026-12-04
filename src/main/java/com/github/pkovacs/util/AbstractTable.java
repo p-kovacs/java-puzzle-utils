@@ -157,9 +157,8 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns an ordered stream of the cells around the border of this table. That is, the first and last rows,
-     * as well as the first and last columns are included, but no cells are repeated. The encounter order of this
-     * stream is not specified.
+     * Returns a stream of the cells along the border of this table. Each cell is included once, and the encounter
+     * order is unspecified.
      */
     public final Stream<Pos> border() {
         if (width() <= 2 || height() <= 2) {
@@ -207,7 +206,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns an ordered stream of cells that constitutes a "ray" moving away from the given cell in the given
+     * Returns an ordered stream of cells that form a "ray" moving away from the given cell in the given
      * direction within this table. The first element of the stream (if any) is the corresponding neighbor of
      * this cell, the next element (if any) is the subsequent cell in the same direction, and so on while the cells
      * are contained in the table.
@@ -217,7 +216,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns an ordered stream of cells that constitutes a "ray" moving away from the given cell in the given
+     * Returns an ordered stream of cells that form a "ray" moving away from the given cell in the given
      * direction within this table. The first element of the stream (if any) is the corresponding neighbor of
      * this cell, the next element (if any) is the subsequent cell in the same direction, and so on while the cells
      * are contained in the table.
@@ -227,7 +226,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns an ordered stream of cells that constitutes a "ray" moving away from the given cell in the
+     * Returns an ordered stream of cells that form a "ray" moving away from the given cell in the
      * direction specified by the given other cell within this table. The first element of the stream (if any)
      * is the given other cell (the second parameter), the next element (if any) is the subsequent cell in
      * the same direction, and so on while the cells are contained in the table.
@@ -344,7 +343,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns a new table by extending this one with the given amount uniformly in all four directions.
+     * Creates a new table by extending this one by the given amount uniformly in all four directions.
      * Negative amount means shrinking. Newly added cells will be assigned with the given fill value.
      */
     public AbstractTable<V> extend(int delta, V fillValue) {
@@ -352,7 +351,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
     }
 
     /**
-     * Returns a new table by extending this one with the given amounts along the corresponding axes (in both
+     * Creates a new table by extending this one by the given amounts along the corresponding axes (in both
      * directions). Negative amount means shrinking. Newly added cells will be assigned with the given fill value.
      */
     public AbstractTable<V> extend(int dx, int dy, V fillValue) {

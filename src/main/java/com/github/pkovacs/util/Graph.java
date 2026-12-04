@@ -32,7 +32,7 @@ public interface Graph<T> {
      * In the case of an undirected graph, the adjacency relation must be symmetric. That is, if node {@code v} is
      * among the neighbors of {@code u}, then {@code u} must be among the neighbors of {@code v}.
      * <p>
-     * This is the only one abstract method, it represents the function contract of this interface.
+     * This is the only abstract method in this functional interface.
      */
     Stream<T> neighbors(T node);
 

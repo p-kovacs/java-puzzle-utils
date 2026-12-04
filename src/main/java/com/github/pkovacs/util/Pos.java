@@ -33,7 +33,7 @@ public final class Pos implements Comparable<Pos> {
     public final long y;
 
     /**
-     * Constructs a new position with the given coordinates.
+     * Creates a new position with the given coordinates.
      */
     public Pos(long x, long y) {
         this.x = x;
@@ -94,14 +94,14 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns a new position with the given x coordinate and the original y coordinate of this position.
+     * Creates a new position with the given x coordinate and the original y coordinate of this position.
      */
     public Pos withX(long newX) {
         return new Pos(newX, y);
     }
 
     /**
-     * Returns a new position with the given y coordinate and the original x coordinate of this position.
+     * Creates a new position with the given y coordinate and the original x coordinate of this position.
      */
     public Pos withY(long newY) {
         return new Pos(x, newY);
@@ -151,8 +151,7 @@ public final class Pos implements Comparable<Pos> {
      * <i>downward</i> (to the south). That is, {@code (0,0)} represents the <i>top</i> left position among
      * the ones with non-negative coordinates.
      *
-     * @param dir the direction character. Accepted values: 'N' (north), 'E' (east), 'S' (south), 'W' (west),
-     *         'U' (up), 'R' (right), 'D' (down), 'L' (left), and their lowercase variants.
+     * @param dir the direction character, see {@link Dir#fromChar(char)}
      */
     public Pos neighbor(char dir) {
         return neighbor(Dir.fromChar(dir));
@@ -227,7 +226,7 @@ public final class Pos implements Comparable<Pos> {
      * {@link Dir#mirrorVertically()}.
      *
      * @throws IllegalArgumentException if this position and the given position are equal or do not lie on a
-     *         common horizontal or vertical line.
+     *         common horizontal or vertical line
      */
     public Dir dirTo(Pos other) {
         Pos delta = other.minus(this);
@@ -252,7 +251,7 @@ public final class Pos implements Comparable<Pos> {
      * {@link Dir8#mirrorVertically()}.
      *
      * @throws IllegalArgumentException if this position and the given position are equal or do not lie on a
-     *         common horizontal, vertical, or diagonal line.
+     *         common horizontal, vertical, or diagonal line
      */
     public Dir8 dir8To(Pos other) {
         Pos delta = other.minus(this);
@@ -273,12 +272,12 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns an ordered stream of positions that constitutes a straight line segment from this position to the
+     * Returns an ordered stream of positions that form a straight line segment from this position to the
      * given other position (horizontally, vertically, or diagonally). The first element of the stream is this
-     * position, and the last element is the given other position (provided that they lay on a common line).
+     * position, and the last element is the given other position (provided that they lie on a common line).
      *
      * @throws IllegalArgumentException if this position and the given position do not lie on a common
-     *         horizontal, vertical, or diagonal line.
+     *         horizontal, vertical, or diagonal line
      */
     public Stream<Pos> lineTo(Pos other) {
         Pos delta = other.minus(this);
@@ -296,7 +295,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns an <i>infinite</i> ordered stream of positions that constitutes a "ray" moving away from this position
+     * Returns an <i>infinite</i> ordered stream of positions that form a "ray" moving away from this position
      * in the given direction, assuming that the y-axis is directed <i>downward</i> (to the south). The first element
      * of the stream is the corresponding neighbor of this position, the next element is the subsequent position in
      * the same direction (applying the same changes to the x and y coordinates), and so on.
@@ -309,7 +308,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns an <i>infinite</i> ordered stream of positions that constitutes a "ray" moving away from this position
+     * Returns an <i>infinite</i> ordered stream of positions that form a "ray" moving away from this position
      * in the given direction, assuming that the y-axis is directed <i>downward</i> (to the south). The first element
      * of the stream is the corresponding neighbor of this position, the next element is the subsequent position in
      * the same direction (applying the same changes to the x and y coordinates), and so on.
@@ -322,7 +321,7 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
-     * Returns an <i>infinite</i> ordered stream of positions that constitutes a "ray" moving away from this position
+     * Returns an <i>infinite</i> ordered stream of positions that form a "ray" moving away from this position
      * in the direction specified by the given other position. The first element of the stream is the given position,
      * the next element is the subsequent position in the same direction (applying the same changes to the x and y
      * coordinates), and so on.

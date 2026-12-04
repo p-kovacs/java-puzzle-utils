@@ -42,7 +42,7 @@ public final class Vector implements Comparable<Vector> {
     public final long z;
 
     /**
-     * Constructs a new vector with the given coordinates.
+     * Creates a new vector with the given coordinates.
      */
     public Vector(long x, long y, long z) {
         this.x = x;
@@ -51,7 +51,7 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
-     * Constructs a new vector with the given coordinates.
+     * Creates a new vector with the given coordinates.
      */
     public Vector(long... coords) {
         if (coords.length != 3) {
@@ -131,21 +131,21 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
-     * Returns a new vector with the given x coordinate and the original y and z coordinates of this vector.
+     * Creates a new vector with the given x coordinate and the original y and z coordinates of this vector.
      */
     public Vector withX(long newX) {
         return new Vector(newX, y, z);
     }
 
     /**
-     * Returns a new vector with the given y coordinate and the original x and z coordinates of this vector.
+     * Creates a new vector with the given y coordinate and the original x and z coordinates of this vector.
      */
     public Vector withY(long newY) {
         return new Vector(x, newY, z);
     }
 
     /**
-     * Returns a new vector with the given z coordinate and the original x and y coordinates of this vector.
+     * Creates a new vector with the given z coordinate and the original x and y coordinates of this vector.
      */
     public Vector withZ(long newZ) {
         return new Vector(x, y, newZ);

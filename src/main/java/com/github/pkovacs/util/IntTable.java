@@ -18,13 +18,13 @@ import java.util.stream.IntStream;
  * This class is the primitive type specialization of {@link Table} for {@code int}. Most methods are defined in
  * {@link AbstractTable}.
  * <p>
- * WARNING: in accordance with {@link Pos}, the cells are accessed by {@code (x,y)} indices, that is, in (column,row)
+ * Warning: in accordance with {@link Pos}, the cells are accessed by {@code (x,y)} indices, that is, in (column,row)
  * order, like the pixels of an image or screen. This is in contrast with the usual (row,column) indexing of matrices.
  * That is, if you create a table from a matrix {@code int[][] m}, then {@code get(x, y)} will return the element
  * {@code m[y][x]}. You should pay attention to this when working with tables.
  * <p>
- * The {@code equals} and {@code hashCode} methods rely on deep equality check, and the {@code toString} method
- * provides a nicely formatted result with the values aligned in columns appropriately.
+ * The {@code equals} and {@code hashCode} methods rely on deep equality, and the {@code toString} method provides
+ * a formatted result with the values aligned to the right in fixed-length columns.
  * <p>
  * If your table is "sparse", consider using a {@code Map} with {@link Pos} keys (or Guava's {@code Table})
  * instead of this class.
@@ -106,7 +106,7 @@ public final class IntTable extends AbstractTable<Integer> {
     }
 
     /**
-     * Creates a new table by wrapping and shifting the given map with {@link Pos} keys.
+     * Creates a new table by wrapping and shifting the given map having {@link Pos} keys.
      * This method can be useful for debugging.
      * <p>
      * The cells of the returned table correspond to the

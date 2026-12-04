@@ -17,14 +17,14 @@ import java.util.stream.Stream;
 public record Box(Range x, Range y) implements Comparable<Box> {
 
     /**
-     * Constructs a new box with the given coordinate ranges {@code x} and {@code y}. It contains each position
+     * Creates a new box with the given coordinate ranges {@code x} and {@code y}. It contains each position
      * {@code p} for which both {@code x.contains(p.x)} and {@code y.contains(p.y)} hold.
      */
     public Box {
     }
 
     /**
-     * Constructs a new box between the given two positions {@code min} and {@code max}. It contains each position
+     * Creates a new box between the given two positions {@code min} and {@code max}. It contains each position
      * {@code p} for which both {@code min.x <= p.x <= max.x} and {@code min.y <= p.y <= max.y} hold.
      */
     public Box(Pos min, Pos max) {
@@ -32,7 +32,7 @@ public record Box(Range x, Range y) implements Comparable<Box> {
     }
 
     /**
-     * Constructs a new box with the given width and height. It contains each position {@code p} for which both
+     * Creates a new box with the given width and height. It contains each position {@code p} for which both
      * {@code 0 <= p.x < width} and {@code 0 <= p.y < height} hold.
      */
     public Box(int width, int height) {
@@ -40,7 +40,7 @@ public record Box(Range x, Range y) implements Comparable<Box> {
     }
 
     /**
-     * Constructs the axis-aligned <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box">minimum bounding box</a>
+     * Returns the axis-aligned <a href="https://en.wikipedia.org/wiki/Minimum_bounding_box">minimum bounding box</a>
      * of the given positions.
      *
      * @throws java.util.NoSuchElementException if the collection is empty
@@ -144,21 +144,21 @@ public record Box(Range x, Range y) implements Comparable<Box> {
     }
 
     /**
-     * Returns a new box by shifting this box with the given position vector.
+     * Creates a new box by shifting this box by the given position vector.
      */
     public Box shift(Pos delta) {
         return shift(delta.x, delta.y);
     }
 
     /**
-     * Returns a new box by shifting this box with the given delta values along the corresponding axes.
+     * Creates a new box by shifting this box by the given delta values along the corresponding axes.
      */
     public Box shift(long dx, long dy) {
         return new Box(x.shift(dx), y.shift(dy));
     }
 
     /**
-     * Returns a new box by extending this box with the given amount uniformly in all directions.
+     * Creates a new box by extending this box by the given amount uniformly in all directions.
      * Negative parameter value means shrinking.
      */
     public Box extend(long delta) {
@@ -166,7 +166,7 @@ public record Box(Range x, Range y) implements Comparable<Box> {
     }
 
     /**
-     * Returns a new box by extending this box with the given amount along the corresponding axes (in both directions).
+     * Creates a new box by extending this box by the given amount along the corresponding axes (in both directions).
      * Negative parameter value means shrinking.
      */
     public Box extend(long dx, long dy) {

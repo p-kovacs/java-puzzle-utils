@@ -164,8 +164,8 @@ public class Utils {
 
     /**
      * Parses all integers from the given string and returns them as an {@code int} array.
-     * All other characters are ignored. A "-" character is considered as a unary minus sign if and only if it is
-     * not directly preceded by a letter or digit (otherwise, it is considered as a separator instead).
+     * All other characters are ignored. A "-" character is considered as a minus sign if it is not directly
+     * preceded by a letter or digit, otherwise as a separator.
      * <p>
      * Examples:
      * <pre>
@@ -185,8 +185,8 @@ public class Utils {
 
     /**
      * Parses all integers from the given string and returns them as a {@code long} array.
-     * All other characters are ignored. A "-" character is considered as a unary minus sign if and only if it is
-     * not directly preceded by a letter or digit (otherwise, it is considered as a separator instead).
+     * All other characters are ignored. A "-" character is considered as a minus sign if it is not directly
+     * preceded by a letter or digit, otherwise as a separator.
      * <p>
      * Examples:
      * <pre>
@@ -280,7 +280,7 @@ public class Utils {
      * For example, {@code findGroups("(\\d+) ([^ ]+)", "We have 12 apples and 5 bananas.")} returns
      * {@code ["12", "apples"]}.
      *
-     * @throws NoSuchElementException if no matches found
+     * @throws NoSuchElementException if there is no match
      */
     public static List<String> findGroups(String regex, CharSequence input) {
         return findGroups(Pattern.compile(regex), input);
@@ -292,7 +292,7 @@ public class Utils {
      * For example, {@code findGroups(Pattern.compile("(\\d+) ([^ ]+)"), "We have 12 apples and 5 bananas.")} returns
      * {@code ["12", "apples"]}.
      *
-     * @throws NoSuchElementException if no matches found
+     * @throws NoSuchElementException if there is no match
      */
     public static List<String> findGroups(Pattern pattern, CharSequence input) {
         var match = findFirstMatch(pattern, input);
@@ -302,7 +302,7 @@ public class Utils {
     /**
      * Returns the first match of the given regular expression within the given input sequence as a string.
      *
-     * @throws NoSuchElementException if no matches found
+     * @throws NoSuchElementException if there is no match
      */
     public static String findFirst(String regex, CharSequence input) {
         return findFirst(Pattern.compile(regex), input);
@@ -311,7 +311,7 @@ public class Utils {
     /**
      * Returns the first match of the given regular expression within the given input sequence as a string.
      *
-     * @throws NoSuchElementException if no matches found
+     * @throws NoSuchElementException if there is no match
      */
     public static String findFirst(Pattern pattern, CharSequence input) {
         return findFirstMatch(pattern, input).group();
@@ -320,7 +320,7 @@ public class Utils {
     /**
      * Returns the first match of the given regular expression within the given input sequence as a {@link MatchResult}.
      *
-     * @throws NoSuchElementException if no matches found
+     * @throws NoSuchElementException if there is no match
      */
     public static MatchResult findFirstMatch(String regex, CharSequence input) {
         return findFirstMatch(Pattern.compile(regex), input);
@@ -329,7 +329,7 @@ public class Utils {
     /**
      * Returns the first match of the given pattern within the given input sequence as a {@link MatchResult}.
      *
-     * @throws NoSuchElementException if no matches found
+     * @throws NoSuchElementException if there is no match
      */
     public static MatchResult findFirstMatch(Pattern pattern, CharSequence input) {
         return pattern.matcher(input).results().findFirst().orElseThrow();
@@ -577,7 +577,7 @@ public class Utils {
     /**
      * Returns an unmodifiable map that is the inverse of the given map.
      * <p>
-     * Note: this method simply constructs a new map each time it is called. If you need a dynamic view of the inverse
+     * Note: this method simply creat a new map each time it is called. If you need a dynamic view of the inverse
      * map, consider using Guava's {@code BiMap}.
      *
      * @throws IllegalArgumentException if the values of the given map are not unique
@@ -595,7 +595,7 @@ public class Utils {
     // **************************************** ARRAYS ****************************************
 
     /**
-     * Reverses the given {@code byte} array.
+     * Reverses the given {@code byte} array in place.
      */
     public static void reverse(byte[] array) {
         if (array.length <= 1) {
@@ -609,7 +609,7 @@ public class Utils {
     }
 
     /**
-     * Reverses the given {@code int} array.
+     * Reverses the given {@code int} array in place.
      */
     public static void reverse(int[] array) {
         if (array.length <= 1) {
@@ -623,7 +623,7 @@ public class Utils {
     }
 
     /**
-     * Reverses the given {@code long} array.
+     * Reverses the given {@code long} array in place.
      */
     public static void reverse(long[] array) {
         if (array.length <= 1) {
@@ -637,7 +637,7 @@ public class Utils {
     }
 
     /**
-     * Reverses the given {@code double} array.
+     * Reverses the given {@code double} array in place.
      */
     public static void reverse(double[] array) {
         if (array.length <= 1) {
@@ -651,7 +651,7 @@ public class Utils {
     }
 
     /**
-     * Reverses the given {@code char} array.
+     * Reverses the given {@code char} array in place.
      */
     public static void reverse(char[] array) {
         if (array.length <= 1) {
@@ -665,7 +665,7 @@ public class Utils {
     }
 
     /**
-     * Reverses the given {@code boolean} array.
+     * Reverses the given {@code boolean} array in place.
      */
     public static void reverse(boolean[] array) {
         if (array.length <= 1) {
@@ -679,7 +679,7 @@ public class Utils {
     }
 
     /**
-     * Reverses the given array.
+     * Reverses the given array in place.
      */
     public static <T> void reverse(T[] array) {
         if (array.length <= 1) {
@@ -694,7 +694,7 @@ public class Utils {
 
     /**
      * Returns a deep copy of the given {@code byte} matrix.
-     * The "rows" might have different sizes, but they must not be null.
+     * The rows may differ in length but must not be null.
      */
     public static byte[][] deepCopyOf(byte[][] matrix) {
         var result = new byte[matrix.length][];
@@ -706,7 +706,7 @@ public class Utils {
 
     /**
      * Returns a deep copy of the given {@code int} matrix.
-     * The "rows" might have different sizes, but they must not be null.
+     * The rows may differ in length but must not be null.
      */
     public static int[][] deepCopyOf(int[][] matrix) {
         var result = new int[matrix.length][];
@@ -718,7 +718,7 @@ public class Utils {
 
     /**
      * Returns a deep copy of the given {@code long} matrix.
-     * The "rows" might have different sizes, but they must not be null.
+     * The rows may differ in length but must not be null.
      */
     public static long[][] deepCopyOf(long[][] matrix) {
         var result = new long[matrix.length][];
@@ -730,7 +730,7 @@ public class Utils {
 
     /**
      * Returns a deep copy of the given {@code double} matrix.
-     * The "rows" might have different sizes, but they must not be null.
+     * The rows may differ in length but must not be null.
      */
     public static double[][] deepCopyOf(double[][] matrix) {
         var result = new double[matrix.length][];
@@ -742,7 +742,7 @@ public class Utils {
 
     /**
      * Returns a deep copy of the given {@code char} matrix.
-     * The "rows" might have different sizes, but they must not be null.
+     * The rows may differ in length but must not be null.
      */
     public static char[][] deepCopyOf(char[][] matrix) {
         var result = new char[matrix.length][];
@@ -754,7 +754,7 @@ public class Utils {
 
     /**
      * Returns a deep copy of the given {@code boolean} matrix.
-     * The "rows" might have different sizes, but they must not be null.
+     * The rows may differ in length but must not be null.
      */
     public static boolean[][] deepCopyOf(boolean[][] matrix) {
         var result = new boolean[matrix.length][];
@@ -887,7 +887,7 @@ public class Utils {
     /**
      * Returns the first argument raised to the power of the second argument.
      * <p>
-     * <b>Warning:</b> this method does not check if the result overflows a {@code long}.
+     * Warning: this method does not check if the result overflows a {@code long}.
      *
      * @throws IllegalArgumentException if the exponent (the second argument) is negative
      */

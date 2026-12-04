@@ -11,9 +11,9 @@ public enum Dir {
     /**
      * Returns the direction corresponding to the given string.
      *
-     * @param str the direction string. Accepted values: "NORTH", "EAST", "SOUTH", "WEST", "UP", "RIGHT",
+     * @param str the direction string; accepted values: "NORTH", "EAST", "SOUTH", "WEST", "UP", "RIGHT",
      *         "DOWN", "LEFT", their lowercase variants, and the single-character representations accepted by
-     *         {@link #fromChar(char)}.
+     *         {@link #fromChar(char)}
      */
     public static Dir fromString(String str) {
         if (str.length() == 1) {
@@ -31,9 +31,9 @@ public enum Dir {
     /**
      * Returns the direction corresponding to the given character.
      *
-     * @param ch the direction character. One of 'N' (north), 'E' (east), 'S' (south), 'W' (west),
+     * @param ch the direction character; accepted values: 'N' (north), 'E' (east), 'S' (south), 'W' (west),
      *         'U' (up), 'R' (right), 'D' (down), 'L' (left), '^' (up), '&gt;' (right), 'v' (down), '&lt;' (left),
-     *         and their lowercase variants.
+     *         and their lowercase variants
      */
     public static Dir fromChar(char ch) {
         return switch (ch) {

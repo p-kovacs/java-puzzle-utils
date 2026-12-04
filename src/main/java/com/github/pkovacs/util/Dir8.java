@@ -9,6 +9,9 @@ public enum Dir8 {
 
     /**
      * Returns the direction corresponding to the given string representation.
+     *
+     * @param str the direction string; accepted values: "N", "NE", "E", "SE", "S", "SW", "W", "NW",
+     *         and their lowercase variants
      */
     public static Dir8 fromString(String str) {
         return switch (str) {
@@ -41,7 +44,7 @@ public enum Dir8 {
     }
 
     /**
-     * Returns the "next" direction according to clockwise order. That is, the direction to the right of this one.
+     * Returns the next direction in clockwise order (45° to the right).
      */
     public Dir8 next() {
         return switch (this) {
@@ -57,7 +60,7 @@ public enum Dir8 {
     }
 
     /**
-     * Returns the "prev" direction according to clockwise order. That is, the direction to the left of this one.
+     * Returns the previous direction in clockwise order (45° to the left).
      */
     public Dir8 prev() {
         return switch (this) {

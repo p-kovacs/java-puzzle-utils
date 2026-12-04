@@ -55,6 +55,21 @@ public final class Range implements Comparable<Range> {
     }
 
     /**
+     * Parses the given string as a range. The string should contain exactly two integers that fit in a {@code long}
+     * and are separated in a clear way. For example, {@code "1-5"} is parsed as {@code [1..5]}, while
+     * {@code "(-10,-5)"} is parsed as {@code [-10..-5]}. See {@link Utils#parseLongs(String)} for more details.
+     *
+     * @throws IllegalArgumentException if the input does not contain exactly two long values
+     */
+    public static Range parse(String str) {
+        var values = Utils.parseLongs(str);
+        if (values.length != 2) {
+            throw new IllegalArgumentException("Invalid range representation: " + str);
+        }
+        return new Range(values[0], values[1]);
+    }
+
+    /**
      * Returns the minimum value of this range.
      *
      * @apiNote You can also use the public final field {@link #min} directly, but this method is practical when

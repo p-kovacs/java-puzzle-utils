@@ -41,6 +41,21 @@ public final class Pos implements Comparable<Pos> {
     }
 
     /**
+     * Parses the given string as a position. The string should contain exactly two integers that fit in a {@code long}
+     * and are separated in a clear way. For example, {@code "1 5"} is parsed as {@code (1,5)}, and {@code "[1;-5]"}
+     * is parsed as {@code (1,-5)}. See {@link Utils#parseLongs(String)} for more details.
+     *
+     * @throws IllegalArgumentException if the input does not contain exactly two long values
+     */
+    public static Pos parse(String str) {
+        var values = Utils.parseLongs(str);
+        if (values.length != 2) {
+            throw new IllegalArgumentException("Invalid position representation: " + str);
+        }
+        return new Pos(values[0], values[1]);
+    }
+
+    /**
      * Returns the x coordinate.
      *
      * @apiNote You can also use the public final field {@link #x} directly, but this method is practical when

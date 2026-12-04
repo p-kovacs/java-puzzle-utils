@@ -28,16 +28,17 @@ class VectorTest {
         assertEquals(314, b.zInt());
         assertEquals(Long.MAX_VALUE, c.x);
         assertEquals(Long.MAX_VALUE, c.x());
-        assertThrows(ArithmeticException.class, () -> c.xInt());
+        assertThrows(ArithmeticException.class, c::xInt);
         assertEquals(Long.MAX_VALUE / 2, c.y);
         assertEquals(Long.MAX_VALUE / 2, c.y());
-        assertThrows(ArithmeticException.class, () -> c.yInt());
+        assertThrows(ArithmeticException.class, c::yInt);
         assertEquals(Long.MIN_VALUE, c.z);
         assertEquals(Long.MIN_VALUE, c.z());
-        assertThrows(ArithmeticException.class, () -> c.zInt());
+        assertThrows(ArithmeticException.class, c::zInt);
 
         assertEquals(b, new Vector(b.x, b.y, b.z));
-        assertNotEquals(b, new Vector(42, 12, 23));
+        assertEquals(b, new Vector(new long[] { b.x, b.y, b.z }));
+        assertNotEquals(new Vector(42, 12, 23), b);
 
         assertEquals(v(100, 12, 314), b.withX(100));
         assertEquals(v(42, 2000, 314), b.withY(2000));
@@ -46,6 +47,27 @@ class VectorTest {
         assertEquals("(0,0,0)", Vector.ORIGIN.toString());
         assertEquals("(42,12,314)", b.toString());
         assertEquals("(42,12,-3)", v(42, 12, -3).toString());
+    }
+
+    @Test
+    void testParsing() {
+        assertEquals(v(10, 0, 42), Vector.parse("10,0,42"));
+        assertEquals(v(10, 0, 42), Vector.parse("(10,0,42)"));
+        assertEquals(v(10, 0, 42), Vector.parse("(10, 0, 42)"));
+        assertEquals(v(10, 0, 42), Vector.parse("10 0 42"));
+        assertEquals(v(10, 0, 42), Vector.parse("[10;0;42]"));
+        assertEquals(v(10, 0, 42), Vector.parse("10-0-42"));
+        assertEquals(v(10, 0, 42), Vector.parse("10 - 0 - 42"));
+        assertEquals(v(10, 0, -42), Vector.parse("10 0 -42"));
+        assertEquals(v(-50, 0, -42), Vector.parse("-50 0 -42"));
+        assertEquals(v(-50, 0, -42), Vector.parse("-50;0 at z index -42"));
+
+        assertEquals(v(10, 20, 1), Vector.parse("Do 10 apples and 20 bananas make 1 vector?"));
+
+        assertThrows(IllegalArgumentException.class, () -> Vector.parse("42"));
+        assertThrows(IllegalArgumentException.class, () -> Vector.parse("10,42"));
+        assertThrows(IllegalArgumentException.class, () -> Vector.parse("1,2,3,4"));
+        assertThrows(IllegalArgumentException.class, () -> Vector.parse("0,0,123456789012345678901234567890"));
     }
 
     @Test

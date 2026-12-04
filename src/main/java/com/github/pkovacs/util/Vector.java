@@ -51,6 +51,29 @@ public final class Vector implements Comparable<Vector> {
     }
 
     /**
+     * Constructs a new vector with the given coordinates.
+     */
+    public Vector(long... coords) {
+        if (coords.length != 3) {
+            throw new IllegalArgumentException("Exactly three coordinates are required.");
+        }
+        this.x = coords[0];
+        this.y = coords[1];
+        this.z = coords[2];
+    }
+
+    /**
+     * Parses the given string as a vector. The string should contain exactly three integers that fit in a {@code long}
+     * and are separated in a clear way. For example, {@code "1 2 3"} is parsed as {@code (1,2,3)}, and
+     * {@code "[1;-5;42]"} is parsed as {@code (1,-5,42)}. See {@link Utils#parseLongs(String)} for more details.
+     *
+     * @throws IllegalArgumentException if the input does not contain exactly two long values
+     */
+    public static Vector parse(String str) {
+        return new Vector(Utils.parseLongs(str));
+    }
+
+    /**
      * Returns the x coordinate.
      *
      * @apiNote You can also use the public final field {@link #x} directly, but this method is practical when

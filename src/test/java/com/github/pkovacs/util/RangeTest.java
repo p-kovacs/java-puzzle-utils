@@ -55,6 +55,25 @@ class RangeTest {
     }
 
     @Test
+    void testParsing() {
+        assertEquals(new Range(10, 42), Range.parse("10..42"));
+        assertEquals(new Range(10, 42), Range.parse("10,42"));
+        assertEquals(new Range(10, 42), Range.parse("(10,42)"));
+        assertEquals(new Range(10, 42), Range.parse("10 42"));
+        assertEquals(new Range(10, 42), Range.parse("10-42"));
+        assertEquals(new Range(10, 42), Range.parse("10 - 42"));
+        assertEquals(new Range(10, -42), Range.parse("10 -42"));
+        assertEquals(new Range(-50, -42), Range.parse("-50 -42"));
+        assertEquals(new Range(-50, -42), Range.parse("-50..-42"));
+
+        assertEquals(new Range(10, 20), Range.parse("Do 10 apples and 20 bananas make a range?"));
+
+        assertThrows(IllegalArgumentException.class, () -> Range.parse("42"));
+        assertThrows(IllegalArgumentException.class, () -> Range.parse("1,2,3"));
+        assertThrows(IllegalArgumentException.class, () -> Range.parse("0,123456789012345678901234567890"));
+    }
+
+    @Test
     void testContains() {
         var x = new Range(12, 42);
         var y = new Range(30, 50);

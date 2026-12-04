@@ -42,6 +42,25 @@ class PosTest {
     }
 
     @Test
+    void testParsing() {
+        assertEquals(p(10, 42), Pos.parse("10,42"));
+        assertEquals(p(10, 42), Pos.parse("(10,42)"));
+        assertEquals(p(10, 42), Pos.parse("10 42"));
+        assertEquals(p(10, 42), Pos.parse("[10;42]"));
+        assertEquals(p(10, 42), Pos.parse("10-42"));
+        assertEquals(p(10, 42), Pos.parse("10 - 42"));
+        assertEquals(p(10, -42), Pos.parse("10 -42"));
+        assertEquals(p(-50, -42), Pos.parse("-50 -42"));
+        assertEquals(p(-50, -42), Pos.parse("-50;-42"));
+
+        assertEquals(p(10, 20), Pos.parse("Do 10 apples and 20 bananas make a position?"));
+
+        assertThrows(IllegalArgumentException.class, () -> Pos.parse("42"));
+        assertThrows(IllegalArgumentException.class, () -> Pos.parse("1,2,3"));
+        assertThrows(IllegalArgumentException.class, () -> Pos.parse("0,123456789012345678901234567890"));
+    }
+
+    @Test
     void testNeighborMethods() {
         var a = p(42, 12);
 

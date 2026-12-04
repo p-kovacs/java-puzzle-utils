@@ -28,7 +28,7 @@ public final class VectorD implements Comparable<VectorD> {
      */
     public VectorD(long... coords) {
         if (coords.length < 2) {
-            throw new IllegalArgumentException("At least two coordinates are required.");
+            throw new IllegalArgumentException("At least two coordinates are required");
         }
         this.coords = coords.clone();
     }
@@ -40,7 +40,7 @@ public final class VectorD implements Comparable<VectorD> {
      */
     public VectorD(List<Long> coords) {
         if (coords.size() < 2) {
-            throw new IllegalArgumentException("At least two coordinates are required.");
+            throw new IllegalArgumentException("At least two coordinates are required");
         }
         this.coords = coords.stream().mapToLong(i -> i).toArray();
     }
@@ -182,7 +182,7 @@ public final class VectorD implements Comparable<VectorD> {
 
     private static int checkDimensions(VectorD a, VectorD b) {
         if (a.coords.length != b.coords.length) {
-            throw new IllegalArgumentException("Vectors have different dimensions.");
+            throw new IllegalArgumentException("Vectors have different dimensions");
         }
         return a.coords.length;
     }

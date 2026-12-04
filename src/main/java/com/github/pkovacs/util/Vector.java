@@ -55,7 +55,7 @@ public final class Vector implements Comparable<Vector> {
      */
     public Vector(long... coords) {
         if (coords.length != 3) {
-            throw new IllegalArgumentException("Exactly three coordinates are required.");
+            throw new IllegalArgumentException("Exactly three coordinates are required");
         }
         this.x = coords[0];
         this.y = coords[1];

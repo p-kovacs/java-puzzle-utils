@@ -42,7 +42,7 @@ public final class IntTable extends AbstractTable<Integer> {
      */
     public IntTable(int[][] data) {
         if (Arrays.stream(data).anyMatch(row -> row.length != data[0].length)) {
-            throw new IllegalArgumentException("Rows must have the same length.");
+            throw new IllegalArgumentException("Rows must have the same length");
         }
 
         this.data = Utils.deepCopyOf(data);

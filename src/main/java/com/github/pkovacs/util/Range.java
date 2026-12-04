@@ -240,7 +240,7 @@ public final class Range implements Comparable<Range> {
      */
     public Range gap(Range other) {
         if (overlaps(other)) {
-            throw new IllegalArgumentException(String.format("Overlapping ranges: %s and %s.", this, other));
+            throw new IllegalArgumentException(String.format("Overlapping ranges: %s and %s", this, other));
         }
 
         return new Range(Math.min(max, other.max) + 1, Math.max(min, other.min) - 1);

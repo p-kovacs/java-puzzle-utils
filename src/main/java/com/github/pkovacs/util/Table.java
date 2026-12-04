@@ -37,7 +37,7 @@ public final class Table<V> extends AbstractTable<V> {
      */
     public Table(V[][] data) {
         if (Arrays.stream(data).anyMatch(row -> row.length != data[0].length)) {
-            throw new IllegalArgumentException("Rows must have the same length.");
+            throw new IllegalArgumentException("Rows must have the same length");
         }
 
         this.data = new Object[data.length][];

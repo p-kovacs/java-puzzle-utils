@@ -358,7 +358,7 @@ public abstract sealed class AbstractTable<V> permits IntTable, CharTable, Table
         int w = width() + 2 * dx;
         int h = height() + 2 * dy;
         if (w < 0 || h < 0) {
-            throw new IllegalArgumentException("Negative table size.");
+            throw new IllegalArgumentException("The extended table size would be negative");
         }
 
         return newInstance(w, h, (x, y) -> containsCell(x - dx, y - dy) ? get0(x - dx, y - dy) : fillValue);

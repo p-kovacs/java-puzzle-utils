@@ -231,14 +231,14 @@ public final class Pos implements Comparable<Pos> {
     public Dir dirTo(Pos other) {
         Pos delta = other.minus(this);
         if (delta.x == 0 && delta.y == 0) {
-            throw new IllegalArgumentException("The positions are equal.");
+            throw new IllegalArgumentException("The positions are equal");
         } else if (delta.x == 0) {
             return (delta.y < 0) ? Dir.N : Dir.S;
         } else if (delta.y == 0) {
             return (delta.x < 0) ? Dir.W : Dir.E;
         } else {
             throw new IllegalArgumentException(
-                    "The positions do not lie on a common horizontal or vertical line.");
+                    "The positions do not lie on a common horizontal or vertical line");
         }
     }
 
@@ -256,7 +256,7 @@ public final class Pos implements Comparable<Pos> {
     public Dir8 dir8To(Pos other) {
         Pos delta = other.minus(this);
         if (delta.x == 0 && delta.y == 0) {
-            throw new IllegalArgumentException("The positions are equal.");
+            throw new IllegalArgumentException("The positions are equal");
         } else if (delta.x == 0) {
             return (delta.y < 0) ? Dir8.N : Dir8.S;
         } else if (delta.y == 0) {
@@ -267,7 +267,7 @@ public final class Pos implements Comparable<Pos> {
             return (delta.x < 0) ? Dir8.SW : Dir8.NE;
         } else {
             throw new IllegalArgumentException(
-                    "The positions do not lie on a common horizontal, vertical, or diagonal line.");
+                    "The positions do not lie on a common horizontal, vertical, or diagonal line");
         }
     }
 
@@ -290,7 +290,7 @@ public final class Pos implements Comparable<Pos> {
             return LongStream.rangeClosed(0, dist).mapToObj(i -> new Pos(x + i * dx, y + i * dy));
         } else {
             throw new IllegalArgumentException(
-                    "The positions do not lie on a common horizontal, vertical, or diagonal line.");
+                    "The positions do not lie on a common horizontal, vertical, or diagonal line");
         }
     }
 

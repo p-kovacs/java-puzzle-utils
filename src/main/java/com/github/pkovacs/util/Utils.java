@@ -64,13 +64,13 @@ public class Utils {
     public static Path getPath(Class<?> clazz, String resourcePath) {
         var resource = clazz.getResource(resourcePath);
         if (resource == null) {
-            throw new IllegalArgumentException(String.format("Resource file not found: %s.", resourcePath));
+            throw new IllegalArgumentException(String.format("Resource file not found: %s", resourcePath));
         }
 
         try {
             return Path.of(resource.toURI());
         } catch (Exception e) {
-            throw new IllegalArgumentException("Resource file not found.", e);
+            throw new IllegalArgumentException(String.format("Resource file not found: %s", resourcePath), e);
         }
     }
 
@@ -551,7 +551,7 @@ public class Utils {
      */
     public static <E> Stream<List<E>> chunked(List<E> list, int size) {
         if (size < 1) {
-            throw new IllegalArgumentException("Chunk size must be at least 1.");
+            throw new IllegalArgumentException("Chunk size must be at least 1");
         }
 
         return IntStream.range(0, (list.size() + size - 1) / size)
@@ -568,7 +568,7 @@ public class Utils {
      */
     public static <E> Stream<List<E>> windowed(List<E> list, int size) {
         if (size < 1) {
-            throw new IllegalArgumentException("Window size must be at least 1.");
+            throw new IllegalArgumentException("Window size must be at least 1");
         }
 
         return IntStream.rangeClosed(0, list.size() - size).mapToObj(i -> list.subList(i, i + size));
@@ -586,7 +586,7 @@ public class Utils {
         var inverse = new HashMap<V, K>();
         for (var e : map.entrySet()) {
             if (inverse.put(e.getValue(), e.getKey()) != null) {
-                throw new IllegalArgumentException("The values of the map are not unique.");
+                throw new IllegalArgumentException("The values of the map are not unique");
             }
         }
         return Collections.unmodifiableMap(inverse);
@@ -893,7 +893,7 @@ public class Utils {
      */
     public static long pow(long a, long b) {
         if (b < 0) {
-            throw new IllegalArgumentException("Negative exponent.");
+            throw new IllegalArgumentException("Negative exponent: " + b);
         }
 
         if (a >= 0 && a <= 2) {
@@ -920,7 +920,7 @@ public class Utils {
      */
     public static long gcd(long a, long b) {
         if (a < 0 || b < 0) {
-            throw new IllegalArgumentException("Negative numbers are not supported.");
+            throw new IllegalArgumentException("Only non-negative numbers are supported");
         }
 
         return (b == 0) ? a : gcd(b, a % b);
@@ -970,7 +970,7 @@ public class Utils {
      */
     public static long gcd(Collection<? extends Number> values) {
         if (values.stream().map(Object::getClass).anyMatch(c -> c != Integer.class && c != Long.class)) {
-            throw new IllegalArgumentException("Only Integer and Long values are supported.");
+            throw new IllegalArgumentException("Only Integer and Long values are supported");
         }
 
         return gcd(values.stream().mapToLong(Number::longValue));
@@ -981,7 +981,7 @@ public class Utils {
      */
     public static long lcm(long a, long b) {
         if (a <= 0 || b <= 0) {
-            throw new IllegalArgumentException("Negative or zero numbers are not supported.");
+            throw new IllegalArgumentException("Only positive numbers are supported");
         }
 
         return a / gcd(a, b) * b; // note: unusual order of operations to avoid overflow
@@ -1032,7 +1032,7 @@ public class Utils {
      */
     public static long lcm(Collection<? extends Number> values) {
         if (values.stream().map(Object::getClass).anyMatch(c -> c != Integer.class && c != Long.class)) {
-            throw new IllegalArgumentException("Only Integer and Long values are supported.");
+            throw new IllegalArgumentException("Only Integer and Long values are supported");
         }
 
         return lcm(values.stream().mapToLong(Number::longValue));

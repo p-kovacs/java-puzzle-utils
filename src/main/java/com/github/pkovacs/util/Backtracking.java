@@ -41,11 +41,11 @@ public final class Backtracking {
      * the values by the predicate.
      *
      * @return the list of all arrays of distinct values that are feasible solutions
+     * @throws IllegalArgumentException if the value range (m) is smaller than the number of required values (n)
      */
     public static List<int[]> findAllDistinct(int n, int m, BacktrackingPredicate predicate) {
         if (m < n) {
-            throw new IllegalArgumentException(
-                    String.format("The value range is smaller than the domain: %d < %d.", m, n));
+            throw new IllegalArgumentException(String.format("Fewer values than elements: %d < %d", m, n));
         }
 
         return run(n, m, true, predicate, Integer.MAX_VALUE);
@@ -77,11 +77,11 @@ public final class Backtracking {
      *
      * @return an array of distinct values that is a feasible solution or an empty optional if no such solution
      *         is found
+     * @throws IllegalArgumentException if the value range (m) is smaller than the number of required values (n)
      */
     public static Optional<int[]> findFirstDistinct(int n, int m, BacktrackingPredicate predicate) {
         if (m < n) {
-            throw new IllegalArgumentException(
-                    String.format("The value range is smaller than the domain: %d < %d.", m, n));
+            throw new IllegalArgumentException(String.format("Fewer values than elements: %d < %d", m, n));
         }
 
         return run(n, m, true, predicate, 1).stream().findFirst();

@@ -43,7 +43,7 @@ public final class CharTable extends AbstractTable<Character> {
      */
     public CharTable(char[][] data) {
         if (Arrays.stream(data).anyMatch(row -> row.length != data[0].length)) {
-            throw new IllegalArgumentException("Rows must have the same length.");
+            throw new IllegalArgumentException("Rows must have the same length");
         }
 
         this.data = Utils.deepCopyOf(data);
@@ -55,7 +55,7 @@ public final class CharTable extends AbstractTable<Character> {
      */
     public CharTable(List<String> data) {
         if (data.stream().anyMatch(row -> row.length() != data.getFirst().length())) {
-            throw new IllegalArgumentException("Rows must have the same length.");
+            throw new IllegalArgumentException("Rows must have the same length");
         }
 
         this.data = data.stream().map(String::toCharArray).toArray(char[][]::new);
